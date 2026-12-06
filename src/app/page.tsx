@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import HeroPhrases from "./HeroPhrases";
 import {
   ScriptureBanner,
   WelcomeStrip,
@@ -24,10 +26,10 @@ export default function HomePage() {
     <>
       {/* ── HERO ─────────────────────────────────────── */}
       <section
+        className="home-hero"
         style={{
           paddingTop: "var(--nav-h)",
           minHeight: "100vh",
-          background: "var(--cream)",
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -37,27 +39,15 @@ export default function HomePage() {
           overflow: "hidden",
         }}
       >
-        {/* Grid overlay */}
-        <div
-          aria-hidden
-          style={{
-            position: "absolute", inset: 0,
-            backgroundImage:
-              "linear-gradient(color-mix(in srgb, var(--gold) 7%, transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb, var(--gold) 7%, transparent) 1px,transparent 1px)",
-            backgroundSize: "64px 64px",
-            pointerEvents: "none",
-          }}
+        <Image
+          className="home-hero-photo"
+          src="/sanctuary-hero.webp"
+          alt=""
+          width={1536}
+          height={1024}
+          fetchPriority="high"
+          loading="eager"
         />
-        {/* Vignette */}
-        <div
-          aria-hidden
-          style={{
-            position: "absolute", inset: 0,
-            background: "radial-gradient(ellipse 80% 70% at 50% 50%,transparent 20%,color-mix(in srgb, var(--gold-pale) 45%, transparent) 100%)",
-            pointerEvents: "none",
-          }}
-        />
-
         <div
           style={{
             position: "relative", zIndex: 1,
@@ -89,14 +79,15 @@ export default function HomePage() {
           </p>
 
           <h1
+            aria-label="A Place to Worship"
             style={{
               fontFamily: "var(--serif)",
               fontSize: "clamp(3.2rem, 8vw, 7rem)",
               fontWeight: 400, lineHeight: 1.04, color: "var(--ink)", marginBottom: "0.6rem",
             }}
           >
-            A Place to{" "}
-            <em style={{ fontStyle: "italic", color: "var(--gold)" }}>Encounter</em> God
+            A Place to
+            <HeroPhrases />
           </h1>
 
           <p
@@ -368,7 +359,61 @@ export default function HomePage() {
         .pastor-grid    { display: grid; grid-template-columns: 360px 1fr; }
         .teachings-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
         .contact-grid   { display: grid; grid-template-columns: 1fr 1fr; }
-        .hero-times {}
+        .home-hero {
+          --ink: #fffaf1;
+          --ink-muted: #f0e6d8;
+          --gold: var(--gold-on-deep);
+          --border: #ffffff45;
+          --control-border: #ffffffa6;
+          --focus: var(--gold-on-deep);
+          background: var(--deep);
+        }
+        .hero-phrases {
+          display: block;
+          width: max-content;
+          height: 1.16em;
+          margin-inline: auto;
+          padding-inline: 0.1em;
+          overflow: hidden;
+          color: var(--gold);
+        }
+        .hero-phrases-track {
+          display: flex;
+          flex-direction: column;
+          gap: 0.16em;
+        }
+        .hero-phrases em {
+          font-style: italic;
+          line-height: 1.16;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .hero-phrases[data-animate="true"] .hero-phrases-track {
+            animation: hero-word-roll 10s cubic-bezier(.7, 0, .3, 1) infinite;
+          }
+        }
+        @keyframes hero-word-roll {
+          0%, 20% { transform: translateY(0); }
+          25%, 45% { transform: translateY(-1.32em); }
+          50%, 70% { transform: translateY(-2.64em); }
+          75%, 95% { transform: translateY(-3.96em); }
+          100% { transform: translateY(-5.28em); }
+        }
+        .home-hero-photo {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: auto;
+          height: auto;
+          max-width: 100%;
+          max-height: 100%;
+          transform: translate(-50%, -50%);
+          filter: blur(clamp(2px, 0.4vw, 6px));
+          opacity: 0.24;
+          mask-image: linear-gradient(transparent, black 17% 82%, transparent),
+            linear-gradient(90deg, transparent, black 7% 93%, transparent);
+          mask-composite: intersect;
+          pointer-events: none;
+        }
         @media (max-width: 1100px) {
           .pastor-grid    { grid-template-columns: 1fr !important; }
         }
@@ -381,6 +426,7 @@ export default function HomePage() {
           .contact-form   { padding: 3rem 2rem !important; }
         }
         @media (max-width: 680px) {
+          .home-hero-photo { top: 46%; }
           .hero-time-item { border-right: none !important; border-bottom: 1px solid var(--border); padding: 0 0 1.5rem !important; }
           .form-row { grid-template-columns: 1fr !important; }
         }
