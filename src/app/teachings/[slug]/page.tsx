@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Clock, BookOpen, Share2 } from "lucide-react";
 import { blogPosts, getPostBySlug, getRelatedPosts } from "@/lib/data";
-import { NewsletterStrip } from "@/components/ui";
+import { NewsletterStrip, PastorAvatar } from "@/components/ui";
 import BlogPostClient from "./BlogPostClient";
 
 interface Props {
@@ -126,25 +126,7 @@ export default async function BlogPostPage({ params }: Props) {
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-              <div
-                style={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: "50%",
-                  background: "var(--gold-light)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontFamily: "var(--serif)",
-                  fontSize: "1.1rem",
-                  color: "var(--gold)",
-                  fontStyle: "italic",
-                  fontWeight: 600,
-                  flexShrink: 0,
-                }}
-              >
-                J
-              </div>
+              <PastorAvatar size={40} />
               <div>
                 <p style={{ fontSize: "var(--text-label)", fontWeight: 500, color: "var(--ink)" }}>
                   {post.author}

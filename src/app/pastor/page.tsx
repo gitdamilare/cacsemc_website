@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { blogPosts } from "@/lib/data";
-import { BlogCard, ScriptureBanner, NewsletterStrip } from "@/components/ui";
+import { BlogCard, PastorAvatar, ScriptureBanner, NewsletterStrip } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Our Pastor",
@@ -61,25 +61,7 @@ export default function PastorPage() {
               gap: "1rem",
             }}
           >
-            <div
-              style={{
-                width: 160,
-                height: 160,
-                borderRadius: "50%",
-                background: "var(--gold-light)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontFamily: "var(--serif)",
-                fontSize: "4.5rem",
-                color: "var(--gold)",
-                fontStyle: "italic",
-                fontWeight: 600,
-                border: "4px solid var(--gold-pale)",
-              }}
-            >
-              J
-            </div>
+            <PastorAvatar size={160} border="4px solid var(--gold-pale)" />
             <div>
               <p style={{ fontFamily: "var(--serif)", fontSize: "1.7rem", fontWeight: 500, color: "var(--ink)", marginBottom: "0.3rem" }}>
                 Dr. Joshua Owoeye
