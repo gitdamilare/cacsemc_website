@@ -286,6 +286,37 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── MINISTRIES ───────────────────────────────── */}
+      <section className="section-wrap" id="ministries">
+        <div className="section-inner ministry-layout">
+          <div className="ministry-intro">
+            <p className="eyebrow eyebrow-center">Ministries</p>
+            <h2 className="section-heading">
+              There&apos;s a Place for <em>Everyone</em>
+            </h2>
+            <Link href="/visit" className="btn-outline">
+              Plan Your Visit
+            </Link>
+          </div>
+          {/* PLACEHOLDER: illustrations until real ministry photos are available. */}
+          <div className="ministry-cards">
+            {[
+              { name: "Children & Youth Church", label: "Youth Ministry", image: "/youth-ministry.svg", href: "/visit#children-youth" },
+              { name: "Church Choir", label: "Music Ministry", image: "/choir.svg", href: "/visit" },
+            ].map((m) => (
+              <Link key={m.name} href={m.href} className="ministry-card">
+                <span className="ministry-photo">
+                  <Image src={m.image} alt="" width={1000} height={800} />
+                  <span className="ministry-visit" aria-hidden="true">Visit</span>
+                </span>
+                <h3>{m.name}</h3>
+                <p>{m.label}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── TEACHINGS PREVIEW ────────────────────────── */}
       <section className="section-wrap section-cream" id="teachings">
         <div className="section-inner">
@@ -372,6 +403,30 @@ export default function HomePage() {
             .pastor-media { animation-range: entry 80px entry 320px; }
           }
         }
+        .ministry-layout { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
+        .ministry-intro  { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; text-align: center; }
+        .ministry-intro .section-heading { max-width: 9em; font-size: clamp(2.75rem, 5vw, 4rem); line-height: 1.05; }
+        .ministry-cards  { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.5vw, 2rem); }
+        .ministry-card   { color: var(--ink); text-decoration: none; }
+        .ministry-card h3 { margin-top: 0.9rem; font-weight: 600; line-height: 1.35; }
+        .ministry-card p { font-size: var(--text-label); color: var(--ink-muted); }
+        .ministry-photo  { position: relative; display: flex; justify-content: center; }
+        .ministry-photo img { width: 100%; height: auto; border-radius: 4px; }
+        .ministry-visit  {
+          position: absolute;
+          bottom: 1.25rem;
+          padding: 0.4rem 1.25rem;
+          border-radius: 2px;
+          background: var(--button);
+          color: var(--on-button);
+          font-size: var(--text-meta);
+          font-weight: 500;
+          letter-spacing: 0.07em;
+          text-transform: uppercase;
+          opacity: 0;
+          transition: opacity var(--transition);
+        }
+        .ministry-card:is(:hover, :focus-visible) .ministry-visit { opacity: 1; }
         .teachings-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
         .contact-grid   { display: grid; grid-template-columns: 1fr 1fr; }
         .home-hero {
@@ -432,6 +487,7 @@ export default function HomePage() {
         @media (max-width: 900px) {
           .pastor-grid    { grid-template-columns: 1fr; }
           .pastor-media   { order: 0; }
+          .ministry-layout { grid-template-columns: 1fr; }
           .two-col-layout { grid-template-columns: 1fr !important; gap: 3rem !important; }
           .services-grid  { grid-template-columns: 1fr !important; }
           .teachings-grid { grid-template-columns: 1fr !important; }
@@ -441,6 +497,7 @@ export default function HomePage() {
         }
         @media (max-width: 680px) {
           .home-hero-photo { top: 46%; }
+          .ministry-cards { grid-template-columns: 1fr; gap: 2.5rem; }
           .hero-time-item { border-right: none !important; border-bottom: 1px solid var(--border); padding: 0 0 1.5rem !important; }
           .form-row { grid-template-columns: 1fr !important; }
         }
