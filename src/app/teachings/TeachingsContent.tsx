@@ -107,6 +107,7 @@ export default function TeachingsContent() {
 
       {/* ── CATEGORY FILTERS ─────────────────────────── */}
       <div
+        className="category-bar"
         style={{
           borderBottom: "1px solid var(--border)",
           background: "var(--warm-white)",
@@ -117,6 +118,7 @@ export default function TeachingsContent() {
         }}
       >
         <div
+          className="category-tabs"
           style={{
             maxWidth: 1200,
             margin: "0 auto",
@@ -129,10 +131,7 @@ export default function TeachingsContent() {
               key={cat}
               onClick={() => setActiveCategory(cat)}
               style={{
-                padding: "1rem 1.1rem",
-                fontSize: "var(--text-label)",
                 fontWeight: 400,
-                letterSpacing: "0.04em",
                 color:
                   activeCategory === cat ? "var(--gold)" : "var(--ink-muted)",
                 background: "none",
@@ -499,6 +498,14 @@ export default function TeachingsContent() {
       <NewsletterStrip />
 
       <style>{`
+        .category-bar { scrollbar-width: none; }
+        .category-bar::-webkit-scrollbar { display: none; }
+        .category-tabs button { padding: 1rem 1.1rem; font-size: var(--text-label); letter-spacing: 0.04em; }
+        /* No scroll bar, so wide screens must show every category: one tight row, wrapping if needed. */
+        @media (min-width: 901px) {
+          .category-tabs { flex-wrap: wrap; justify-content: space-between; }
+          .category-tabs button { padding-inline: 0.5rem; font-size: 0.9375rem; letter-spacing: normal; }
+        }
         .article-row:hover .article-title { color: var(--gold) !important; }
         @media (max-width: 900px) {
           .blog-layout { grid-template-columns: 1fr !important; }

@@ -9,11 +9,11 @@ import ThemeControl from "@/components/theme/ThemeControl";
 
 const navLinks = [
   { label: "Home",      href: "/" },
+  { label: "About",     href: "/about" },
   // { label: "Services",  href: "/#services" },
   { label: "Teachings", href: "/teachings" },
   { label: "Sermons",   href: "/sermons" },
   { label: "Events",    href: "/events" },
-  { label: "About",     href: "/about" },
   { label: "Contact",   href: "/contact" },
 ];
 

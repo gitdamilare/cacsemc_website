@@ -1,6 +1,34 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { BlogPost, ServiceTime } from "@/types";
 import { NewsletterForm } from "./Forms";
+
+/* ─── Pastor Avatar (always shown beside his name) ── */
+export function PastorAvatar({ size, border }: { size: number; border?: string }) {
+  return (
+    <div
+      style={{
+        position: "relative",
+        width: size,
+        height: size,
+        flexShrink: 0,
+        overflow: "hidden",
+        borderRadius: "50%",
+        background: "linear-gradient(160deg, #6b4a28, var(--deep) 55%, #1d140d)",
+        border,
+      }}
+    >
+      {/* Oversized and offset so the circle frames the head and collar. */}
+      <Image
+        src="/pastor-owoeye-cutout.webp"
+        alt=""
+        width={600}
+        height={750}
+        style={{ position: "absolute", left: "-14%", top: "-10%", width: "125%", maxWidth: "none", height: "auto" }}
+      />
+    </div>
+  );
+}
 
 /* ─── Section Header ──────────────────────────────── */
 export function SectionHeader({

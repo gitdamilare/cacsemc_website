@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import HeroPhrases from "./HeroPhrases";
+import PastorPortrait from "./PastorPortrait";
 import {
   ScriptureBanner,
   WelcomeStrip,
@@ -257,42 +259,27 @@ export default function HomePage() {
       {/* ── PASTOR PREVIEW ───────────────────────────── */}
       <section className="section-wrap section-cream" id="pastor">
         <div className="section-inner">
-          <p className="eyebrow" style={{ marginBottom: "0.6rem" }}>Leadership</p>
-          <h2 className="section-heading" style={{ marginBottom: "2.5rem" }}>
-            Our <em style={{ fontStyle: "italic", color: "var(--gold)" }}>Pastor</em>
-          </h2>
-          <div className="gap-grid pastor-grid">
-            <div
-              style={{
-                background: "var(--cream)", padding: "4rem 2.5rem",
-                display: "flex", flexDirection: "column", alignItems: "center",
-                textAlign: "center", gap: "1rem",
-              }}
-            >
-              <div
-                style={{
-                  width: 130, height: 130, borderRadius: "50%",
-                  background: "var(--gold-light)",
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  fontFamily: "var(--serif)", fontSize: "3.5rem", color: "var(--gold)",
-                  fontStyle: "italic", fontWeight: 600, border: "3px solid var(--gold-pale)",
-                }}
-              >
-                J
-              </div>
-              <p style={{ fontFamily: "var(--serif)", fontSize: "1.55rem", fontWeight: 500, color: "var(--ink)" }}>Dr. Joshua Owoeye</p>
-              <p style={{ fontSize: "var(--text-meta)", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--gold)", fontWeight: 500 }}>Spiritual Leader</p>
-              <p style={{ fontSize: "var(--text-meta)", color: "var(--ink-faint)" }}>CAC Miracle Centre</p>
+          <div className="pastor-grid">
+            <div className="pastor-media">
+              <PastorPortrait />
             </div>
-            <div
-              style={{ background: "var(--warm-white)", padding: "4rem", display: "flex", flexDirection: "column", justifyContent: "center", gap: "1.25rem" }}
-            >
+            <div className="pastor-body">
+              <p className="eyebrow">Leadership</p>
+              <h2 className="section-heading">
+                Our <em>Pastor</em>
+              </h2>
               <p className="body-text">Dr. Joshua Owoeye is the Spiritual Leader of CAC Miracle Centre and a committed minister of the full gospel of Jesus Christ. With decades of ministry experience, his life&apos;s work has been teaching the whole counsel of God&apos;s Word — with conviction, clarity, and pastoral compassion.</p>
               <p className="body-text">His passion is the making of true disciples: believers who are not just spiritually enthusiastic, but deeply grounded in Scripture, holy in character, and effective in service to God and neighbour.</p>
               <p className="body-text">Dr. Owoeye is also a prolific author and teacher whose writings on character, holiness, sin, leadership, and church accountability continue to impact lives across Nigeria and in the diaspora.</p>
-              <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", marginTop: "0.25rem" }}>
-                <Link href="/teachings" className="btn-ink">Read His Teachings →</Link>
-                <Link href="/pastor" className="btn-outline">Full Bio</Link>
+              <div className="pastor-links">
+                <Link href="/teachings">
+                  <span>Read His Teachings<small>Character, holiness and leadership</small></span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+                <Link href="/pastor">
+                  <span>Full Bio<small>His life and ministry</small></span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>
@@ -356,7 +343,35 @@ export default function HomePage() {
       <style>{`
         .two-col-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
         .services-grid  { display: grid; grid-template-columns: repeat(3, 1fr); }
-        .pastor-grid    { display: grid; grid-template-columns: 360px 1fr; }
+        .pastor-grid    { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
+        .pastor-media   { order: 2; }
+        .pastor-body    { display: flex; flex-direction: column; gap: 1.25rem; }
+        .pastor-links   { border-top: 1px solid var(--border); }
+        .pastor-links a {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 1rem;
+          padding: 1.1rem 0.25rem;
+          border-bottom: 1px solid var(--border);
+          color: var(--ink);
+          font-weight: 500;
+          text-decoration: none;
+          transition: color var(--transition), padding var(--transition);
+        }
+        .pastor-links a:hover { color: var(--gold); padding-left: 0.65rem; }
+        .pastor-links small { display: block; font-size: var(--text-meta); font-weight: 400; color: var(--ink-muted); }
+        @media (prefers-reduced-motion: no-preference) {
+          /* Browsers without scroll timelines show the section without the reveal. */
+          @supports (animation-timeline: view()) {
+            .pastor-media, .pastor-body {
+              animation: fadeUp linear both;
+              animation-timeline: view();
+              animation-range: entry 0px entry 240px;
+            }
+            .pastor-media { animation-range: entry 80px entry 320px; }
+          }
+        }
         .teachings-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
         .contact-grid   { display: grid; grid-template-columns: 1fr 1fr; }
         .home-hero {
@@ -414,10 +429,9 @@ export default function HomePage() {
           mask-composite: intersect;
           pointer-events: none;
         }
-        @media (max-width: 1100px) {
-          .pastor-grid    { grid-template-columns: 1fr !important; }
-        }
         @media (max-width: 900px) {
+          .pastor-grid    { grid-template-columns: 1fr; }
+          .pastor-media   { order: 0; }
           .two-col-layout { grid-template-columns: 1fr !important; gap: 3rem !important; }
           .services-grid  { grid-template-columns: 1fr !important; }
           .teachings-grid { grid-template-columns: 1fr !important; }
