@@ -144,7 +144,9 @@ export default function VisitPage() {
 
       {/* ── CHILDREN ────────────────────────────────── */}
       <section
+        id="children-youth"
         style={{
+          scrollMarginTop: "var(--nav-h)",
           background: "var(--cream)",
           borderTop: "1px solid var(--border)",
           borderBottom: "1px solid var(--border)",
