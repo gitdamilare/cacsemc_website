@@ -31,7 +31,7 @@ const expectations = [
 const faqs = [
   { q: "What should I wear?", a: "Come as you are. Dress comfortably and appropriately. We don't have a dress code — we want you to feel at ease." },
   { q: "How long is the service?", a: "Sunday services typically run 90 minutes to 2 hours, including worship, prayer, and the message." },
-  { q: "Is there a programme for children?", a: "Yes! We have a dedicated Children's Church that runs parallel to the 10:30 AM service — age-appropriate, Bible-centred, and Spirit-led." },
+  { q: "Is there a programme for children?", a: "Yes! We have a dedicated Children's Church that meets at 8:00 AM on Sundays, before the main service — age-appropriate, Bible-centred, and Spirit-led." },
   { q: "Where do I park?", a: "Parking is available at the church premises. Ushers will direct you on arrival." },
   { q: "Do I need to register?", a: "No registration needed. Simply show up — we'll take it from there." },
   { q: "What if I have questions?", a: "Our team is always happy to help. You can also contact us before your visit via our contact page." },
@@ -161,13 +161,13 @@ export default function VisitPage() {
               <em style={{ fontStyle: "italic", color: "var(--gold)" }}>Youth Church</em>
             </h2>
             <p className="body-text" style={{ marginBottom: "1.25rem" }}>
-              Your children are fully welcome here. We have a dedicated Children's Church that runs parallel to the 10:30 AM Sunday service — age-appropriate teaching, worship, and community for the next generation.
+              Your children are fully welcome here. We have a dedicated Children's Church that meets at 8:00 AM on Sundays, before the main service — age-appropriate teaching, worship, and community for the next generation.
             </p>
             <p className="body-text" style={{ marginBottom: "2rem" }}>
-              Our team is trained, caring, and committed to helping children grow in their faith from an early age. Parents can worship knowing their children are safe, engaged, and learning about Jesus.
+              Our team is trained, caring, and committed to helping children grow in their faith from an early age. Parents can be confident that their children are safe, engaged, and learning about Jesus.
             </p>
             <div style={{ display: "flex", flex: 1, flexDirection: "column", gap: "0.6rem" }}>
-              {["Safe, supervised environment", "Bible-centred teaching", "Age-appropriate worship", "Available during 10:30 AM Sunday service"].map((item) => (
+              {["Safe, supervised environment", "Bible-centred teaching", "Age-appropriate worship", "Sundays at 8:00 AM, before the main service"].map((item) => (
                 <div key={item} style={{ display: "flex", alignItems: "center", gap: "0.75rem", fontSize: "var(--text-label)", color: "var(--ink-muted)" }}>
                   <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--gold)", flexShrink: 0 }} />
                   {item}

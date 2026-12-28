@@ -163,9 +163,9 @@ export const serviceTimes: ServiceTime[] = [
     zoomPassword: "362397",
   },
   {
-    day: "Sundays during 08:00 AM",
+    day: "Every Sunday",
     name: "Children & Youth Church",
-    time: "Before with Main Service",
+    time: "8:00 AM, before the main service",
     description:
       "A dedicated, Bible-centred space for the next generation — age-appropriate and Spirit-led.",
   },
