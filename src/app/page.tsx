@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -21,26 +22,21 @@ export const metadata: Metadata = {
     "A Spirit-filled, Word-grounded community committed to worship, discipleship, and the transformation of lives through the gospel of Jesus Christ.",
 };
 
+// Same order as the rotating words in HeroPhrases, so each row lights up with its word.
+const heroWays = [
+  { word: "Worship", title: "Sunday Worship Service", text: "Spirit-led praise and preaching from the Word.", href: "/visit" },
+  { word: "Pray", title: "Prayer Line", text: "Weekdays, 7:00 PM - 8:00 PM, from anywhere.", href: "/#services" },
+  { word: "Grow", title: "Read a teaching", text: blogPosts[0].title, href: `/teachings/${blogPosts[0].slug}` },
+  { word: "Serve", title: "Evangelism & Outreach", text: "Taking the gospel into our neighbourhood.", href: "/#services" },
+];
+
 export default function HomePage() {
   const featuredPosts = blogPosts.slice(0, 3);
 
   return (
     <>
       {/* ── HERO ─────────────────────────────────────── */}
-      <section
-        className="home-hero"
-        style={{
-          paddingTop: "var(--nav-h)",
-          minHeight: "100vh",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
-          textAlign: "center",
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
+      <section className="home-hero">
         <Image
           className="home-hero-photo"
           src="/sanctuary-hero.webp"
@@ -50,112 +46,63 @@ export default function HomePage() {
           fetchPriority="high"
           loading="eager"
         />
+        <div className="hero-stage">
+          <div className="hero-copy">
+            <p className="hero-kicker">Christ Apostolic Church · Miracle Centre</p>
+            <h1 aria-label="A Place to Worship, Pray, Grow and Serve">
+              A Place to
+              <HeroPhrases />
+            </h1>
+            <p className="hero-verse">
+              &ldquo;One Fold, One Shepherd&rdquo;
+              <cite>John 10:16</cite>
+            </p>
+            <div className="hero-actions">
+              <Link href="/visit" className="btn-gold">Plan Your Visit</Link>
+              <Link href="/teachings" className="btn-outline">Explore Teachings</Link>
+            </div>
+          </div>
+          <ul className="hero-ways">
+            {heroWays.map((way, i) => (
+              <li key={way.word} style={{ "--turn": i } as CSSProperties}>
+                <Link href={way.href}>
+                  <em>{way.word}</em>
+                  <span>
+                    <b>{way.title}</b>
+                    {way.text}
+                  </span>
+                  <ArrowRight size={20} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {/* Service times */}
         <div
           style={{
-            position: "relative", zIndex: 1,
-            padding: "4rem 2rem", maxWidth: 860,
+            display: "flex", justifyContent: "center",
+            borderTop: "1px solid var(--border)", paddingTop: "3rem", flexWrap: "wrap", gap: 0,
           }}
+          className="hero-times"
         >
-          {/* Logo */}
-          {/* <div style={{ marginBottom: "2rem" }}>
-            <Image
-              src="/logo.jpg"
-              alt="Christ Apostolic Church — Miracle Centre"
-              width={100}
-              height={100}
-              style={{ borderRadius: "50%", border: "3px solid rgba(184,147,58,0.4)", objectFit: "cover" }}
-              priority
-            />
-          </div> */}
-
-          <p
-            style={{
-              display: "inline-flex", alignItems: "center", gap: "0.75rem",
-              fontSize: "var(--text-meta)", letterSpacing: "0.16em", textTransform: "uppercase",
-              color: "var(--gold)", fontWeight: 500, marginBottom: "2rem",
-            }}
-          >
-            <span style={{ width: 30, height: 1, background: "var(--gold)", opacity: 0.5, display: "inline-block" }} />
-            Christ Apostolic Church · Miracle Centre
-            <span style={{ width: 30, height: 1, background: "var(--gold)", opacity: 0.5, display: "inline-block" }} />
-          </p>
-
-          <h1
-            aria-label="A Place to Worship"
-            style={{
-              fontFamily: "var(--serif)",
-              fontSize: "clamp(3.2rem, 8vw, 7rem)",
-              fontWeight: 400, lineHeight: 1.04, color: "var(--ink)", marginBottom: "0.6rem",
-            }}
-          >
-            A Place to
-            <HeroPhrases />
-          </h1>
-
-          <p
-            style={{
-              fontFamily: "var(--serif)",
-              fontSize: "clamp(1.2rem, 2.5vw, 1.8rem)",
-              fontWeight: 400, fontStyle: "italic",
-              color: "var(--ink-muted)", marginBottom: "2.5rem",
-            }}
-          >
-            Worship. Word. Community.
-          </p>
-
-          <p
-            style={{
-              fontSize: "var(--text-body)", color: "var(--ink-muted)",
-              lineHeight: 1.85, maxWidth: 560, margin: "0 auto 3rem",
-            }}
-          >
-            We are a Spirit-filled, Word-grounded family committed to worship, discipleship, and the transformation of lives through the gospel of Jesus Christ. Everyone is welcome here.
-          </p>
-
-          <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap", marginBottom: "5rem" }}>
-            <Link href="/visit" className="btn-gold">
-              Plan Your Visit
-            </Link>
-            <Link
-              href="/teachings"
+          {[
+            { day: "Sunday", name: "Sunday Worship", time: "10:00 AM & 01:30 PM" },
+            { day: "Wednesday", name: "Midweek Bible Study", time: "6:00 PM - 7:30 PM" },
+            //{ day: "Monday - Friday", name: "Daily Prayer Line (Zoom)", time: "7:00 PM - 8:00 PM" },
+          ].map((t, i, arr) => (
+            <div
+              key={t.day}
               style={{
-                fontSize: "var(--text-label)", fontWeight: 400, letterSpacing: "0.07em",
-                textTransform: "uppercase", color: "var(--ink-muted)",
-                padding: "1rem 2.5rem", borderRadius: 2, textDecoration: "none",
-                border: "1px solid var(--control-border)",
+                padding: "0 2.5rem", textAlign: "center",
+                borderRight: i < arr.length - 1 ? "1px solid var(--border)" : "none",
               }}
+              className="hero-time-item"
             >
-              Explore Teachings
-            </Link>
-          </div>
-
-          {/* Service times */}
-          <div
-            style={{
-              display: "flex", justifyContent: "center",
-              borderTop: "1px solid var(--border)", paddingTop: "3rem", flexWrap: "wrap", gap: 0,
-            }}
-            className="hero-times"
-          >
-            {[
-              { day: "Sunday", name: "Sunday Worship", time: "10:00 AM & 01:30 PM" },
-              { day: "Wednesday", name: "Midweek Bible Study", time: "6:00 PM - 7:30 PM" },
-              //{ day: "Monday - Friday", name: "Daily Prayer Line (Zoom)", time: "7:00 PM - 8:00 PM" },
-            ].map((t, i, arr) => (
-              <div
-                key={t.day}
-                style={{
-                  padding: "0 2.5rem", textAlign: "center",
-                  borderRight: i < arr.length - 1 ? "1px solid var(--border)" : "none",
-                }}
-                className="hero-time-item"
-              >
-                <p style={{ fontSize: "var(--text-meta)", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--gold)", fontWeight: 600, marginBottom: "0.45rem" }}>{t.day}</p>
-                <p style={{ fontSize: "1.02rem", color: "var(--ink-muted)", marginBottom: "0.3rem" }}>{t.name}</p>
-                <p style={{ fontSize: "var(--text-label)", color: "var(--ink-muted)", fontFamily: "var(--serif)", fontStyle: "italic" }}>{t.time}</p>
-              </div>
-            ))}
-          </div>
+              <p style={{ fontSize: "var(--text-meta)", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--gold)", fontWeight: 600, marginBottom: "0.45rem" }}>{t.day}</p>
+              <p style={{ fontSize: "1.02rem", color: "var(--ink-muted)", marginBottom: "0.3rem" }}>{t.name}</p>
+              <p style={{ fontSize: "var(--text-label)", color: "var(--ink-muted)", fontFamily: "var(--serif)", fontStyle: "italic" }}>{t.time}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -436,13 +383,106 @@ export default function HomePage() {
           --border: #ffffff45;
           --control-border: #ffffffa6;
           --focus: var(--gold-on-deep);
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          min-height: 100svh;
+          padding-top: var(--nav-h);
+          overflow: hidden;
           background: var(--deep);
+          color: var(--ink);
+          text-align: center;
         }
+        .hero-stage {
+          position: relative;
+          flex: 1;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          align-items: center;
+          gap: clamp(2rem, 6vw, 5.5rem);
+          width: min(1200px, 100% - 3rem);
+          margin-inline: auto;
+          padding-block: 2.5rem;
+        }
+        .hero-copy { justify-self: start; text-align: left; }
+        .hero-kicker { font-size: clamp(1rem, 1.6vw, 1.25rem); color: var(--ink-muted); margin-bottom: 1rem; }
+        .home-hero h1 {
+          font-family: var(--serif);
+          font-size: clamp(3.4rem, min(8vw, 15svh), 7.25rem);
+          font-weight: 500;
+          line-height: 1;
+          white-space: nowrap;
+        }
+        .hero-verse {
+          margin: 1rem 0 2.25rem;
+          padding-left: 1.25rem;
+          border-left: 2px solid var(--gold);
+          font-family: var(--serif);
+          font-size: clamp(1.3rem, 2vw, 1.6rem);
+          font-style: italic;
+        }
+        .hero-verse cite {
+          display: block;
+          font-family: var(--sans);
+          font-size: var(--text-meta);
+          font-style: normal;
+          font-weight: 500;
+          color: var(--gold);
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .hero-actions .btn-outline { background: var(--deep); }
+        .hero-ways { margin: 0; padding: 0; list-style: none; text-align: left; border-bottom: 1px solid var(--border); }
+        .hero-ways li { position: relative; border-top: 1px solid var(--border); }
+        .hero-ways li::before {
+          content: "";
+          position: absolute;
+          inset: -1px 0 auto;
+          height: 2px;
+          background: var(--gold);
+          transform: scaleX(0);
+          transform-origin: left;
+        }
+        .hero-ways a {
+          display: grid;
+          grid-template-columns: 8.5rem 1fr auto;
+          align-items: center;
+          gap: 1rem;
+          padding: 1.15rem 0;
+          color: var(--ink-muted);
+          font-size: var(--text-label);
+          line-height: 1.45;
+          text-decoration: none;
+        }
+        .hero-ways em { font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.1; color: var(--ink); }
+        .hero-ways b { display: block; font-weight: 500; color: var(--ink); }
+        .hero-ways svg { color: var(--gold); transition: transform var(--transition); }
+        .hero-ways a:hover svg { transform: translateX(4px); }
+        .hero-ways a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+        @media (prefers-reduced-motion: no-preference) {
+          /* Starts with the headline animation, one 2.5s turn per row. */
+          .home-hero:has(.hero-phrases[data-animate="true"]) .hero-ways em {
+            animation: hero-way-word 10s calc(var(--turn) * 2.5s - 10s) infinite;
+          }
+          .home-hero:has(.hero-phrases[data-animate="true"]) .hero-ways li::before {
+            animation: hero-way-line 10s calc(var(--turn) * 2.5s - 10s) linear infinite;
+          }
+        }
+        @keyframes hero-way-word {
+          0%, 20% { color: var(--gold); }
+          25%, 95% { color: var(--ink); }
+          100% { color: var(--gold); }
+        }
+        @keyframes hero-way-line {
+          0% { transform: scaleX(0); }
+          21% { transform: scaleX(1); opacity: 1; }
+          25%, 100% { transform: scaleX(1); opacity: 0; }
+        }
+        .hero-times { position: relative; width: min(796px, 100% - 3rem); margin: 0 auto 3rem; }
         .hero-phrases {
           display: block;
           width: max-content;
           height: 1.16em;
-          margin-inline: auto;
+          margin-left: -0.1em;
           padding-inline: 0.1em;
           overflow: hidden;
           color: var(--gold);
@@ -470,18 +510,11 @@ export default function HomePage() {
         }
         .home-hero-photo {
           position: absolute;
-          top: 50%;
-          left: 50%;
-          width: auto;
-          height: auto;
-          max-width: 100%;
-          max-height: 100%;
-          transform: translate(-50%, -50%);
-          filter: blur(clamp(2px, 0.4vw, 6px));
-          opacity: 0.24;
-          mask-image: linear-gradient(transparent, black 17% 82%, transparent),
-            linear-gradient(90deg, transparent, black 7% 93%, transparent);
-          mask-composite: intersect;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          opacity: 0.16;
           pointer-events: none;
         }
         @media (max-width: 900px) {
@@ -496,9 +529,12 @@ export default function HomePage() {
           .contact-form   { padding: 3rem 2rem !important; }
         }
         @media (max-width: 680px) {
-          .home-hero-photo { top: 46%; }
-          .ministry-cards { grid-template-columns: 1fr; gap: 2.5rem; }
+          .hero-stage { grid-template-columns: minmax(0, 1fr); }
+          .hero-ways { border-bottom: none; }
+          .hero-ways a { grid-template-columns: 6.2rem 1fr auto; gap: 0.75rem; }
+          .hero-times { flex-direction: column; gap: 1.5rem !important; }
           .hero-time-item { border-right: none !important; border-bottom: 1px solid var(--border); padding: 0 0 1.5rem !important; }
+          .ministry-cards { grid-template-columns: 1fr; gap: 2.5rem; }
           .form-row { grid-template-columns: 1fr !important; }
         }
       `}</style>
