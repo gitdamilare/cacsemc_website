@@ -248,6 +248,16 @@ export const coreValues: Value[] = [
 
 export const events: Event[] = [
   {
+    id: "2026-12-31",
+    title: "Divine Intervention: Crossover Service",
+    date: "2026-12-31",
+    time: "9:00 PM",
+    location: "CAC Miracle Centre",
+    description: "Cross over from 2026 into 2027 in God's presence, with Pa Joshua Owoeye, Pastor Segun Aina Solomon, Pastor Segun Olabowale and other ministers of God.",
+    category: "Special Service",
+    flyer: "/crossover-service-2026.webp",
+  },
+  {
     id: "2027-01-03",
     title: "First Sunday: Open Heavens, Communion & Thanksgiving",
     date: "2027-01-03",
@@ -255,6 +265,7 @@ export const events: Event[] = [
     location: "CAC Miracle Centre",
     description: "Begin the year in God's presence with Open Heavens, the Communion service, and our First Sunday Thanksgiving.",
     category: "Special Service",
+    flyer: "/open-heavens-2027.webp",
   },
   {
     id: "2027-01-10",

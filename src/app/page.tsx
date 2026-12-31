@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import EventFlyers from "./EventFlyers";
 import HeroPhrases from "./HeroPhrases";
 import MinistryCards from "./MinistryCards";
 import PastorPortrait from "./PastorPortrait";
@@ -15,7 +16,7 @@ import {
   SectionHeader,
 } from "@/components/ui";
 import { SimpleContactForm } from "@/components/ui/Forms";
-import { blogPosts, serviceTimes, beliefs, coreValues } from "@/lib/data";
+import { blogPosts, serviceTimes, beliefs, coreValues, events } from "@/lib/data";
 import { churchAddress, mapsUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -172,6 +173,9 @@ export default function HomePage() {
         text="But seek first the kingdom of God and His righteousness, and all these things will be added to you."
         reference="Matthew 6:33"
       />
+
+      {/* ── UPCOMING EVENTS ──────────────────────────── */}
+      <EventFlyers events={events.filter((e) => e.flyer)} />
 
       {/* ── SERVICES ─────────────────────────────────── */}
       <section className="section-wrap section-cream" id="services">
@@ -384,6 +388,21 @@ export default function HomePage() {
           .ministry-card img { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
           .ministry-card:is(:hover, :focus-visible) img { transform: scale(1.03); }
         }
+        #events      { padding-block: clamp(4rem, 7vw, 5rem); }
+        .flyer-all   { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+        /* Ministry cards, slightly smaller. The overlay is solid behind the caption so the flyer's own text cannot show through it. */
+        .flyer-cards { --card-h: clamp(320px, 31vw, 400px); justify-content: safe center; }
+        .flyer-cards .ministry-caption {
+          padding: 2.4rem 0.9rem 0.8rem;
+          background: linear-gradient(to top, rgb(48,34,24) calc(100% - 2.4rem), rgba(48,34,24,0));
+        }
+        .flyer-cards h3 { font-size: 1.16rem; }
+        .flyer-cards p  { font-size: calc(var(--text-meta) * 0.85); }
+        .flyer-cards .ministry-caption::before { margin-bottom: 0.55rem; }
+        /* Pointing at a card uncovers the whole flyer. Touch screens have no hover, so they keep the caption. */
+        .flyer-cards .ministry-card:focus-visible .ministry-caption { opacity: 0; }
+        @media (hover: hover) { .flyer-cards .ministry-card:hover .ministry-caption { opacity: 0; } }
+        @media (prefers-reduced-motion: no-preference) { .flyer-cards .ministry-caption { transition: opacity 0.35s ease; } }
         .teachings-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
         .contact-grid   { display: grid; grid-template-columns: 1fr 1fr; }
         .home-hero {
@@ -546,6 +565,8 @@ export default function HomePage() {
           .hero-time-item { border-right: none !important; border-bottom: 1px solid var(--border); padding: 0 0 1.5rem !important; }
           .ministry-cards { --card-h: 250px; }
           .ministry-caption { padding: 3.5rem 1.1rem 1rem; }
+          .flyer-cards { --card-h: 320px; }
+          .flyer-cards h3 { font-size: 1.05rem; }
           .form-row { grid-template-columns: 1fr !important; }
         }
       `}</style>
