@@ -1,4 +1,4 @@
-import type { BlogPost, ServiceTime, Belief, Value, Event, Sermon, HistoryEra, HistoryEvent } from "@/types";
+import type { BlogPost, ServiceTime, Belief, Value, Event, Sermon, HistoryEra, HistoryEvent, Ministry } from "@/types";
 
 export const blogPosts: BlogPost[] = [
   {
@@ -794,6 +794,134 @@ export const historyEvents: HistoryEvent[] = [
     summary: "Pastor S.O. Dada's vision of a CAC assembly in South Africa becomes reality.",
     body: [
       "In 2001 Pastor C.S. Fasuyi sponsored Pastor S.O. Dada's trip to South Africa. Five assemblies have since been established, with another being planted in Kempton Park, Johannesburg.",
+    ],
+  },
+];
+
+// Copy comes from christapostolicillinois.org/ministries. Leaders are left off until the church confirms the names.
+export const ministries: Ministry[] = [
+  {
+    id: "cacma",
+    name: "CACMA",
+    subtitle: "Men of faith",
+    intro: "CACMA, our men of faith, stands with the church family through care, prayer and practical help.",
+    focus: [
+      { title: "Pastoral Follow-Up", text: "We stand with members in times of need, offering encouragement, prayer support, and spiritual guidance." },
+      { title: "Fellowship & Unity", text: "We help build a stronger church family by promoting connection, love, and mutual responsibility among members." },
+      { title: "Practical Help", text: "From visits to assistance in times of difficulty, the department serves with compassion and purpose." },
+    ],
+    service: "Men's Night Vigil Prayer Service",
+    image: { src: "/cacma-ministry.webp", alt: "Men of the church in white and cream agbada at a service", width: 880, height: 1100 },
+  },
+  {
+    id: "good-women",
+    name: "Good Women",
+    subtitle: "Women's ministry",
+    intro: "The Good Women fellowship helps women grow in faith, character and service, and carry one another along the way.",
+    focus: [
+      { title: "Prayer & Devotion", text: "We encourage women to grow in intimacy with God through prayer, Scripture, and consistent spiritual discipline." },
+      { title: "Unity & Support", text: "We create a safe and loving environment where women can encourage one another, share burdens, and walk in love." },
+      { title: "Impact & Care", text: "Through outreach, hospitality, and practical support, we demonstrate the heart of Christ to the community and church family." },
+    ],
+    image: { src: "/women-ministry.webp", alt: "Women in lace and bright head ties worshipping, one with her hand raised", width: 880, height: 1100 },
+  },
+  {
+    id: "youth",
+    name: "Youth",
+    subtitle: "The next generation",
+    intro: "Our Youth Department helps young people grow in faith, purpose and godly character, and find their voice in the church.",
+    focus: [
+      { title: "Discipleship", text: "We guide young believers to know Christ deeply, live with conviction, and grow in holiness and wisdom." },
+      { title: "Community & Connection", text: "Our youth ministry creates a welcoming space for friendship, encouragement, and genuine belonging in Christ." },
+      { title: "Leadership & Impact", text: "We equip the next generation to serve, lead, and impact their families, church, and communities for God." },
+    ],
+    service: "Youth Service",
+    image: { src: "/youth-ministry.webp", alt: "Members of the youth ministry standing together in the sanctuary", width: 1200, height: 960 },
+  },
+  {
+    id: "choir",
+    name: "Choir",
+    subtitle: "Music ministry",
+    intro: "The Choir leads the church in worship with Spirit-filled music, harmony and heartfelt praise.",
+    focus: [
+      { title: "Spirit-Led Praise", text: "We lift our voices in worship, ministering to the Lord and creating an atmosphere of reverence and joy." },
+      { title: "Harmonious Fellowship", text: "Through music and teamwork, the choir blends talent, devotion, and service to glorify God together." },
+      { title: "Leading Worship", text: "Our ministry helps set the tone for prayer, praise, and spiritual encounter during worship services and special events." },
+    ],
+    service: "Sunday Worship Service",
+    image: { src: "/choir-ministry-2.webp", alt: "A chorister in a crimson and gold robe singing into a microphone", width: 880, height: 1100 },
+  },
+  {
+    id: "christian-education",
+    name: "Christian Education",
+    intro: "Growing in Christ is lifelong. We teach the Bible soundly and disciple believers of every age.",
+    focus: [
+      { title: "Sunday School", text: "Join us for vibrant Bible teaching and scriptural instruction for all ages, helping believers grow in knowledge, faith, and practical Christian living." },
+      { title: "Bible Study", text: "We equip members to understand the Word of God deeply and apply it faithfully in everyday life." },
+      { title: "Spiritual Development", text: "Our Christian education ministry helps believers mature in wisdom, character, service, and obedience to Christ." },
+    ],
+    service: "Midweek Bible Study",
+  },
+  {
+    id: "medical",
+    name: "Medical",
+    intro: "Our Medical Department cares for the physical and emotional well-being of the church family, with compassion and professional skill.",
+    focus: [
+      { title: "Health Support", text: "We provide encouragement, support, and practical guidance to members in times of illness, recovery, and health concerns." },
+      { title: "Pastoral Care", text: "Our team works with the church family to offer timely assistance, prayer, and emotional support during difficult seasons." },
+      { title: "Wellness & Advocacy", text: "We promote wellness, awareness, and practical care that reflects the love and compassion of Christ." },
+    ],
+  },
+  {
+    id: "outreach",
+    name: "Outreach",
+    intro: "Our Outreach ministry carries the gospel of Jesus Christ beyond the church walls, into our neighbourhood and wherever God sends us.",
+    focus: [
+      { title: "Evangelism", text: "We reach out to the lost, share the good news of salvation, and invite people into a life-changing relationship with Christ." },
+      { title: "Service & Support", text: "We meet practical needs through acts of kindness, compassion, and support for families and individuals in our neighbourhoods." },
+      { title: "Kingdom Extension", text: "Our outreach ministry reflects the heart of Christ by building hope, healing, and restoration wherever God sends us." },
+    ],
+    service: "Evangelism & Outreach",
+  },
+  // Not on christapostolicillinois.org; written for this site.
+  {
+    id: "it-media",
+    name: "IT & Media",
+    intro: "The IT & Media Department uses technology and creative skill to support worship and help the message of Christ reach people wherever they are.",
+    focus: [
+      { title: "Sound & Visuals", text: "We care for the sound, screens, and equipment that help everyone hear the Word and take part in worship." },
+      { title: "Photography & Media", text: "We record the life of the church in photos and video, so that what God is doing among us can be shared and remembered." },
+      { title: "Website & Online Access", text: "We look after the church website and help members join online gatherings such as the midweek Bible Study." },
+    ],
+  },
+  {
+    id: "business-group",
+    name: "Business Group",
+    intro: "The Business Group brings together members in commerce and professional life to fellowship, pray, and support one another in Christ.",
+    focus: [
+      { title: "Unity in Purpose", text: "We connect Christian professionals and entrepreneurs to build meaningful relationships rooted in faith and accountability." },
+      { title: "Mutual Encouragement", text: "Members share ideas, challenges, wisdom, and prayer support as they pursue excellence in their careers and callings." },
+      { title: "Kingdom Influence", text: "We seek to honour God in business and work, using our influence to bless families, communities, and the church." },
+    ],
+  },
+  {
+    id: "scripture",
+    name: "Scripture",
+    intro: "The Scripture Department helps the church understand God's Word deeply and live it out faithfully.",
+    focus: [
+      { title: "Word Study", text: "We encourage believers to study the Scriptures with clarity, depth, and spiritual insight for personal and communal growth." },
+      { title: "Scriptural Growth", text: "Through teaching and discussion, members are strengthened in sound doctrine and faithful living." },
+      { title: "Life Transformation", text: "We help believers apply the Word to daily life, character, decisions, and service to God and others." },
+    ],
+  },
+  {
+    id: "welfare",
+    name: "Welfare",
+    intro: "The Welfare Department serves with compassion, providing practical support and encouragement to members and families in need.",
+    focus: [
+      { title: "Food Pantry", text: "We provide food assistance to families facing hardship, helping meet immediate practical needs with dignity and love." },
+      { title: "Relief & Assistance", text: "Through prayer, visitation, and support, we stand with members during periods of financial, emotional, and spiritual need." },
+      { title: "Compassionate Outreach", text: "We demonstrate the love of Christ by sharing resources, encouragement, and practical help in times of difficulty." },
     ],
   },
 ];

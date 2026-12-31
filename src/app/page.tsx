@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import HeroPhrases from "./HeroPhrases";
+import MinistryCards from "./MinistryCards";
 import PastorPortrait from "./PastorPortrait";
 import {
   ScriptureBanner,
@@ -242,26 +243,11 @@ export default function HomePage() {
             <h2 className="section-heading">
               There&apos;s a Place for <em>Everyone</em>
             </h2>
-            <Link href="/visit" className="btn-outline">
-              Plan Your Visit
+            <Link href="/ministries" className="btn-outline">
+              View All Ministries
             </Link>
           </div>
-          {/* PLACEHOLDER: illustrations until real ministry photos are available. */}
-          <div className="ministry-cards">
-            {[
-              { name: "Youth Service", label: "Youth Ministry", image: "/youth-ministry.svg", href: "/visit#children-youth" },
-              { name: "Church Choir", label: "Music Ministry", image: "/choir.svg", href: "/visit" },
-            ].map((m) => (
-              <Link key={m.name} href={m.href} className="ministry-card">
-                <span className="ministry-photo">
-                  <Image src={m.image} alt="" width={1000} height={800} />
-                  <span className="ministry-visit" aria-hidden="true">Visit</span>
-                </span>
-                <h3>{m.name}</h3>
-                <p>{m.label}</p>
-              </Link>
-            ))}
-          </div>
+          <MinistryCards />
         </div>
       </section>
 
@@ -358,30 +344,49 @@ export default function HomePage() {
             .pastor-media { animation-range: entry 80px entry 320px; }
           }
         }
-        .ministry-layout { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
+        .ministry-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
         .ministry-intro  { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; text-align: center; }
         .ministry-intro .section-heading { max-width: 9em; font-size: clamp(2.75rem, 5vw, 4rem); line-height: 1.05; }
-        .ministry-cards  { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.5vw, 2rem); }
-        .ministry-card   { color: var(--ink); text-decoration: none; }
-        .ministry-card h3 { margin-top: 0.9rem; font-weight: 600; line-height: 1.35; }
-        .ministry-card p { font-size: var(--text-label); color: var(--ink-muted); }
-        .ministry-photo  { position: relative; display: flex; justify-content: center; }
-        .ministry-photo img { width: 100%; height: auto; border-radius: 4px; }
-        .ministry-visit  {
-          position: absolute;
-          bottom: 1.25rem;
-          padding: 0.4rem 1.25rem;
-          border-radius: 2px;
-          background: var(--button);
-          color: var(--on-button);
-          font-size: var(--text-meta);
-          font-weight: 500;
-          letter-spacing: 0.07em;
-          text-transform: uppercase;
-          opacity: 0;
-          transition: opacity var(--transition);
+        .ministry-scroller { min-width: 0; }
+        /* One height, two widths: tall crops, and a wide card for group photos. The padding keeps focus outlines from being clipped. */
+        .ministry-cards  {
+          --card-h: clamp(290px, 34vw, 430px);
+          position: relative; display: flex; gap: clamp(0.75rem, 1.5vw, 1.25rem);
+          padding: 5px; overflow-x: auto;
+          scroll-snap-type: x proximity; scroll-padding: 5px; scrollbar-width: none;
         }
-        .ministry-card:is(:hover, :focus-visible) .ministry-visit { opacity: 1; }
+        .ministry-card   {
+          position: relative; flex: none; overflow: hidden; scroll-snap-align: start;
+          width: calc(var(--card-h) * 0.8); max-width: 92%; height: var(--card-h);
+          border-radius: 4px; background: var(--deep); text-decoration: none;
+        }
+        .ministry-card-wide { width: calc(var(--card-h) * 1.25); }
+        .ministry-card img { width: 100%; height: 100%; object-fit: cover; }
+        .ministry-slide  { position: absolute; inset: 0; }
+        .ministry-slide[data-place="waiting"] { transform: translateX(100%); }
+        .ministry-slide[data-place="previous"] { transform: translateX(-100%); }
+        .ministry-caption {
+          position: absolute; inset: auto 0 0; padding: 5.5rem 1.4rem 1.3rem;
+          background: linear-gradient(to top, rgba(48,34,24,0.96) 0%, rgba(48,34,24,0.86) 38%, rgba(48,34,24,0) 100%);
+        }
+        .ministry-card-wide .ministry-caption { padding-top: 3.5rem; }
+        .ministry-caption::before { content: ""; display: block; width: 28px; height: 1px; margin-bottom: 0.7rem; background: var(--gold-on-deep); transition: width var(--transition); }
+        .ministry-caption h3 { font-family: var(--serif); font-size: clamp(1.5rem, 2.2vw, 1.85rem); font-weight: 500; line-height: 1.15; color: white; }
+        .ministry-caption p { margin-top: 0.25rem; font-size: var(--text-meta); color: var(--on-deep-muted); }
+        .ministry-card:is(:hover, :focus-visible) .ministry-caption::before { width: 64px; }
+        .ministry-foot   { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1rem; padding: 0 5px; }
+        .ministry-foot p { font-size: var(--text-meta); color: var(--ink-faint); }
+        .ministry-controls { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; }
+        .ministry-foot button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; }
+        .ministry-pause  { min-width: 44px; border: none; background: none; color: var(--ink-muted); cursor: pointer; }
+        .ministry-pause:hover { color: var(--gold); }
+        @media (prefers-reduced-motion: reduce) { .ministry-foot .ministry-pause { display: none; } }
+        @media (prefers-reduced-motion: no-preference) {
+          .ministry-cards { scroll-behavior: smooth; }
+          .ministry-slide:not([data-place="waiting"]) { transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+          .ministry-card img { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+          .ministry-card:is(:hover, :focus-visible) img { transform: scale(1.03); }
+        }
         .teachings-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
         .contact-grid   { display: grid; grid-template-columns: 1fr 1fr; }
         .home-hero {
@@ -528,7 +533,7 @@ export default function HomePage() {
         @media (max-width: 900px) {
           .pastor-grid    { grid-template-columns: 1fr; }
           .pastor-media   { order: 0; }
-          .ministry-layout { grid-template-columns: 1fr; }
+          .ministry-layout { grid-template-columns: minmax(0, 1fr); }
           .two-col-layout { grid-template-columns: 1fr !important; gap: 3rem !important; }
           .services-grid  { grid-template-columns: 1fr !important; }
           .teachings-grid { grid-template-columns: 1fr !important; }
@@ -542,7 +547,8 @@ export default function HomePage() {
           .hero-ways a { grid-template-columns: 6.2rem 1fr auto; gap: 0.75rem; }
           .hero-times { flex-direction: column; gap: 1.5rem !important; }
           .hero-time-item { border-right: none !important; border-bottom: 1px solid var(--border); padding: 0 0 1.5rem !important; }
-          .ministry-cards { grid-template-columns: 1fr; gap: 2.5rem; }
+          .ministry-cards { --card-h: 250px; }
+          .ministry-caption { padding: 3.5rem 1.1rem 1rem; }
           .form-row { grid-template-columns: 1fr !important; }
         }
       `}</style>

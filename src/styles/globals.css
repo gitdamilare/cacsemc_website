@@ -449,7 +449,7 @@
   .form-row-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1220px) {
   .site-navigation > div > .theme-control { display: none; }
   .mobile-theme-control { display: block; }
 }

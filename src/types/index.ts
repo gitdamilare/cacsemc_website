@@ -78,3 +78,14 @@ export interface HistoryEvent {
   summary: string;
   body: string[];
 }
+
+export interface Ministry {
+  id: string; // used as the URL hash
+  name: string;
+  subtitle?: string;
+  intro: string;
+  focus: { title: string; text: string }[];
+  leaders?: { role: string; name: string }[];
+  service?: string; // name of its entry in serviceTimes
+  image?: { src: string; alt: string; width: number; height: number };
+}
