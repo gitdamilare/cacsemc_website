@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ministries, serviceTimes } from "@/lib/data";
 import type { Ministry } from "@/types";
 import JumpNav from "./JumpNav";
+import PhotoGallery from "./PhotoGallery";
 
 export const metadata: Metadata = {
   title: "Ministries",
   description:
-    "The ministries and departments of CAC Miracle Centre: CACMA, Good Women, Youth, Choir, Christian Education, Medical, Outreach, IT & Media, Business Group, Scripture and Welfare.",
+    "The ministries and departments of CAC Miracle Centre: Youth, Choir, CACMA, Good Women, Christian Education, Medical, Outreach, IT & Media, Business Group, Scripture and Welfare.",
 };
 
-const fellowships = ministries.filter((m) => m.image);
-const departments = ministries.filter((m) => !m.image);
+const fellowships = ministries.filter((m) => m.photos);
+const departments = ministries.filter((m) => !m.photos);
 const jumpItems = [...fellowships, ...departments].map(({ id, name }) => ({ id, name }));
 
 function MeetingTime({ service }: { service: Ministry["service"] }) {
@@ -76,7 +76,7 @@ export default function MinistriesPage() {
       {fellowships.map((m) => (
         <section key={m.id} id={m.id} className="section-wrap fellowship" aria-labelledby={`${m.id}-title`}>
           <div className="section-inner fellowship-grid">
-            <Image src={m.image!.src} alt={m.image!.alt} width={m.image!.width} height={m.image!.height} />
+            <PhotoGallery name={m.name} photos={m.photos!} wide={m.widePhotos} />
             <div>
               <h2 id={`${m.id}-title`} className="section-heading">{m.name}</h2>
               <p className="fellowship-subtitle">{m.subtitle}</p>
@@ -141,10 +141,8 @@ export default function MinistriesPage() {
 
         .fellowship, .department { scroll-margin-top: calc(var(--nav-h) + 52px); }
         .fellowship:nth-of-type(even) { background: var(--cream); }
-        .fellowship-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2.5rem, 6vw, 5.5rem); align-items: start; }
-        .fellowship-grid > img { position: sticky; top: calc(var(--nav-h) + 52px + 2rem); width: 100%; height: auto; border-radius: 4px; }
-        .fellowship:nth-of-type(even) .fellowship-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-        .fellowship:nth-of-type(even) .fellowship-grid > img { order: 1; }
+        .fellowship-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 6vw, 5.5rem); align-items: start; }
+        .fellowship:nth-of-type(even) .fellowship-grid > :first-child { order: 1; }
         .fellowship .section-heading { font-size: clamp(2.75rem, 5vw, 4rem); line-height: 1.05; }
         .fellowship-subtitle { margin: 0.25rem 0 1.25rem; font-family: var(--serif); font-size: 1.5rem; font-style: italic; color: var(--gold); }
 
@@ -173,9 +171,8 @@ export default function MinistriesPage() {
         .ministries-join div { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2rem; }
 
         @media (max-width: 900px) {
-          .fellowship-grid, .fellowship:nth-of-type(even) .fellowship-grid { grid-template-columns: minmax(0, 1fr); }
-          .fellowship:nth-of-type(even) .fellowship-grid > img { order: 0; }
-          .fellowship-grid > img { position: static; }
+          .fellowship-grid { grid-template-columns: minmax(0, 1fr); }
+          .fellowship:nth-of-type(even) .fellowship-grid > :first-child { order: 0; }
           .department { grid-template-columns: minmax(0, 1fr); }
         }
         @media (max-width: 680px) {

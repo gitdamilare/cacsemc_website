@@ -102,7 +102,7 @@ export default function HomePage() {
             >
               <p style={{ fontSize: "var(--text-meta)", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--gold)", fontWeight: 600, marginBottom: "0.45rem" }}>{t.day}</p>
               <p style={{ fontSize: "1.02rem", color: "var(--ink-muted)", marginBottom: "0.3rem" }}>{t.name}</p>
-              <p style={{ fontSize: "var(--text-label)", color: "var(--ink-muted)", fontFamily: "var(--serif)", fontStyle: "italic" }}>{t.time}</p>
+              <p style={{ fontSize: "clamp(1.2rem, 1.8vw, 1.5rem)", lineHeight: 1.1, color: "var(--ink)", fontFamily: "var(--serif)", fontWeight: 600, fontVariantNumeric: "lining-nums" }}>{t.time}</p>
             </div>
           ))}
         </div>
@@ -243,9 +243,6 @@ export default function HomePage() {
             <h2 className="section-heading">
               There&apos;s a Place for <em>Everyone</em>
             </h2>
-            <Link href="/ministries" className="btn-outline">
-              View All Ministries
-            </Link>
           </div>
           <MinistryCards />
         </div>
@@ -377,7 +374,7 @@ export default function HomePage() {
         .ministry-foot   { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1rem; padding: 0 5px; }
         .ministry-foot p { font-size: var(--text-meta); color: var(--ink-faint); }
         .ministry-controls { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; }
-        .ministry-foot button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; }
+        .ministry-foot :is(button, a) { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; }
         .ministry-pause  { min-width: 44px; border: none; background: none; color: var(--ink-muted); cursor: pointer; }
         .ministry-pause:hover { color: var(--gold); }
         @media (prefers-reduced-motion: reduce) { .ministry-foot .ministry-pause { display: none; } }

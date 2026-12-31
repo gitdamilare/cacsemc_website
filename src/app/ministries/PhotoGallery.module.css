@@ -1,0 +1,46 @@
+.gallery { position: sticky; top: calc(var(--nav-h) + 52px + 2rem); min-width: 0; }
+
+/* A thin gold outline set behind the photo, like a picture mount. */
+.mat { position: relative; padding: 0 14px 14px 0; }
+.mat::before { content: ""; position: absolute; inset: 14px 0 0 14px; border: 1px solid var(--gold); border-radius: 4px; }
+
+.frame {
+  position: relative; overflow: hidden; aspect-ratio: 4 / 5; width: 100%;
+  max-height: max(420px, calc(100svh - 345px));
+  border-radius: 4px; background: var(--deep);
+}
+.frame[data-wide="true"] { aspect-ratio: 5 / 4; }
+.frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+
+.slide { position: absolute; inset: 0; }
+.slide[data-place="waiting"] { transform: translateX(100%); }
+.slide[data-place="previous"] { transform: translateX(-100%); }
+
+.strip { display: flex; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+.thumb {
+  width: 72px; height: 60px; padding: 0; overflow: hidden; border: none; border-radius: 3px;
+  background: var(--deep); cursor: pointer;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; opacity: 0.6; }
+.thumb:hover img, .thumb[aria-current="true"] img { opacity: 1; }
+.thumb[aria-current="true"] { box-shadow: 0 0 0 2px var(--warm-white), 0 0 0 4px var(--gold); }
+.pause {
+  flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  margin-left: auto; margin-right: 14px; border: none; background: none; color: var(--ink-muted); cursor: pointer;
+}
+.pause:hover { color: var(--gold); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide:not([data-place="waiting"]) { transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+  .thumb img { transition: opacity var(--transition); }
+}
+@media (prefers-reduced-motion: reduce) { .pause { display: none; } }
+@media (max-width: 900px) {
+  .gallery { position: static; }
+  .frame { max-height: none; }
+}
+@media (max-width: 420px) {
+  .strip { gap: 0.6rem; }
+  .thumb { width: 58px; height: 50px; }
+}

@@ -87,5 +87,6 @@ export interface Ministry {
   focus: { title: string; text: string }[];
   leaders?: { role: string; name: string }[];
   service?: string; // name of its entry in serviceTimes
-  image?: { src: string; alt: string; width: number; height: number };
+  photos?: { src: string; alt: string }[];
+  widePhotos?: boolean; // 5:4 group photos instead of 4:5
 }
