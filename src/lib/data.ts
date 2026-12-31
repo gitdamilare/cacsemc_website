@@ -165,7 +165,7 @@ export const serviceTimes: ServiceTime[] = [
   {
     day: "Every Sunday",
     name: "Youth Service",
-    time: "8:00 AM, before the main service",
+    time: "8:30 AM, before the main service",
     description:
       "A dedicated, Bible-centred space for the next generation.",
   },
