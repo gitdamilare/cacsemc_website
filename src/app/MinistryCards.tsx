@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
 
 const ministries = [
@@ -14,7 +14,6 @@ const ministries = [
 ];
 
 export default function MinistryCards() {
-  const row = useRef<HTMLDivElement>(null);
   const [tick, setTick] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -24,19 +23,9 @@ export default function MinistryCards() {
     return () => clearInterval(timer);
   }, [paused]);
 
-  // Move on to the next card, or back to the first once the end is reached.
-  function showMore() {
-    const el = row.current;
-    if (!el) return;
-    const start = (el.children[0] as HTMLElement).offsetLeft;
-    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
-    const next = ([...el.children] as HTMLElement[]).find((c) => c.offsetLeft - start > el.scrollLeft + 8);
-    el.scrollTo({ left: atEnd || !next ? 0 : next.offsetLeft - start });
-  }
-
   return (
     <div className="ministry-scroller">
-      <div className="ministry-cards" ref={row}>
+      <div className="ministry-cards">
         {ministries.map((m, card) => {
           // Each card changes every second tick; neighbours take turns so they never move together.
           const step = Math.floor((tick + (card % 2)) / 2);
@@ -65,9 +54,9 @@ export default function MinistryCards() {
           <button type="button" className="ministry-pause" onClick={() => setPaused(!paused)} aria-label={paused ? "Play photo slides" : "Pause photo slides"}>
             {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
           </button>
-          <button type="button" className="btn-ghost" onClick={showMore}>
-            More Ministry <ArrowRight size={15} aria-hidden="true" />
-          </button>
+          <Link href="/ministries" className="btn-ghost">
+            View All Ministries <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </div>

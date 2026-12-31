@@ -801,31 +801,6 @@ export const historyEvents: HistoryEvent[] = [
 // Copy comes from christapostolicillinois.org/ministries. Leaders are left off until the church confirms the names.
 export const ministries: Ministry[] = [
   {
-    id: "cacma",
-    name: "CACMA",
-    subtitle: "Men of faith",
-    intro: "CACMA, our men of faith, stands with the church family through care, prayer and practical help.",
-    focus: [
-      { title: "Pastoral Follow-Up", text: "We stand with members in times of need, offering encouragement, prayer support, and spiritual guidance." },
-      { title: "Fellowship & Unity", text: "We help build a stronger church family by promoting connection, love, and mutual responsibility among members." },
-      { title: "Practical Help", text: "From visits to assistance in times of difficulty, the department serves with compassion and purpose." },
-    ],
-    service: "Men's Night Vigil Prayer Service",
-    image: { src: "/cacma-ministry.webp", alt: "Men of the church in white and cream agbada at a service", width: 880, height: 1100 },
-  },
-  {
-    id: "good-women",
-    name: "Good Women",
-    subtitle: "Women's ministry",
-    intro: "The Good Women fellowship helps women grow in faith, character and service, and carry one another along the way.",
-    focus: [
-      { title: "Prayer & Devotion", text: "We encourage women to grow in intimacy with God through prayer, Scripture, and consistent spiritual discipline." },
-      { title: "Unity & Support", text: "We create a safe and loving environment where women can encourage one another, share burdens, and walk in love." },
-      { title: "Impact & Care", text: "Through outreach, hospitality, and practical support, we demonstrate the heart of Christ to the community and church family." },
-    ],
-    image: { src: "/women-ministry.webp", alt: "Women in lace and bright head ties worshipping, one with her hand raised", width: 880, height: 1100 },
-  },
-  {
     id: "youth",
     name: "Youth",
     subtitle: "The next generation",
@@ -836,7 +811,12 @@ export const ministries: Ministry[] = [
       { title: "Leadership & Impact", text: "We equip the next generation to serve, lead, and impact their families, church, and communities for God." },
     ],
     service: "Youth Service",
-    image: { src: "/youth-ministry.webp", alt: "Members of the youth ministry standing together in the sanctuary", width: 1200, height: 960 },
+    photos: [
+      { src: "/youth-ministry.webp", alt: "Members of the youth ministry standing together in the sanctuary" },
+      { src: "/youth-ministry-2.webp", alt: "Young people in matching green patterned outfits around a seated elder" },
+      { src: "/youth-ministry-3.webp", alt: "A large group of young people in sports jerseys with three seated elders" },
+    ],
+    widePhotos: true,
   },
   {
     id: "choir",
@@ -849,7 +829,43 @@ export const ministries: Ministry[] = [
       { title: "Leading Worship", text: "Our ministry helps set the tone for prayer, praise, and spiritual encounter during worship services and special events." },
     ],
     service: "Sunday Worship Service",
-    image: { src: "/choir-ministry-2.webp", alt: "A chorister in a crimson and gold robe singing into a microphone", width: 880, height: 1100 },
+    photos: [
+      { src: "/choir-ministry-2.webp", alt: "A chorister in a crimson and gold robe singing into a microphone" },
+      { src: "/choir-ministry-3.webp", alt: "A choir leader with a headset microphone directing the singers" },
+      { src: "/choir-ministry-4.webp", alt: "A choir leader singing with his hand raised" },
+      { src: "/choir-ministry.webp", alt: "The choir in crimson and gold robes, seen from behind during a service" },
+      { src: "/choir-ministry-5.webp", alt: "Choristers in crimson and gold robes and berets singing together" },
+      { src: "/choir-ministry-6.webp", alt: "A chorister in a crimson beret and robe with eyes closed in prayer" },
+    ],
+  },
+  {
+    id: "cacma",
+    name: "CACMA",
+    subtitle: "Men of faith",
+    intro: "CACMA, our men of faith, stands with the church family through care, prayer and practical help.",
+    focus: [
+      { title: "Pastoral Follow-Up", text: "We stand with members in times of need, offering encouragement, prayer support, and spiritual guidance." },
+      { title: "Fellowship & Unity", text: "We help build a stronger church family by promoting connection, love, and mutual responsibility among members." },
+      { title: "Practical Help", text: "From visits to assistance in times of difficulty, the department serves with compassion and purpose." },
+    ],
+    service: "Men's Night Vigil Prayer Service",
+    photos: [
+      { src: "/cacma-ministry.webp", alt: "Men of the church in white and cream agbada at a service" },
+    ],
+  },
+  {
+    id: "good-women",
+    name: "Good Women",
+    subtitle: "Women's ministry",
+    intro: "The Good Women fellowship helps women grow in faith, character and service, and carry one another along the way.",
+    focus: [
+      { title: "Prayer & Devotion", text: "We encourage women to grow in intimacy with God through prayer, Scripture, and consistent spiritual discipline." },
+      { title: "Unity & Support", text: "We create a safe and loving environment where women can encourage one another, share burdens, and walk in love." },
+      { title: "Impact & Care", text: "Through outreach, hospitality, and practical support, we demonstrate the heart of Christ to the community and church family." },
+    ],
+    photos: [
+      { src: "/women-ministry.webp", alt: "Women in lace and bright head ties worshipping, one with her hand raised" },
+    ],
   },
   {
     id: "christian-education",
