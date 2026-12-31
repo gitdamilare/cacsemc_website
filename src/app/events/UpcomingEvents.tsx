@@ -1,14 +1,8 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { Calendar, Clock, MapPin } from "lucide-react";
 import type { Event } from "@/types";
-
-const subscribe = () => () => {};
-
-// Church-local date as YYYY-MM-DD. The day turns at 1 AM so the night vigil stays listed until it ends.
-const today = () =>
-  new Date(Date.now() - 60 * 60 * 1000).toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+import { useUpcomingEvents } from "./useUpcomingEvents";
 
 function formatDate(dateStr: string) {
   const d = new Date(`${dateStr}T00:00`); // local midnight, so the day never shifts with the build timezone
@@ -27,9 +21,7 @@ const categoryColors: Record<string, string> = {
 };
 
 export default function UpcomingEvents({ events }: { events: Event[] }) {
-  // The static HTML lists every event; the visitor's browser then drops the finished ones.
-  const from = useSyncExternalStore(subscribe, today, () => "");
-  const upcoming = events.filter((e) => e.date >= from);
+  const upcoming = useUpcomingEvents(events);
   const next = upcoming[0];
 
   return (

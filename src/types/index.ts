@@ -48,6 +48,8 @@ export interface Event {
   location: string;
   description: string;
   category: string;
+  /** 4:5 flyer in /public. Events that have one can appear on the homepage. */
+  flyer?: string;
 }
 
 export interface Sermon {
