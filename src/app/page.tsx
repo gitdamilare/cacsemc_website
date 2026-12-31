@@ -413,6 +413,7 @@ export default function HomePage() {
           --control-border: #ffffffa6;
           --focus: var(--gold-on-deep);
           position: relative;
+          isolation: isolate;
           display: flex;
           flex-direction: column;
           min-height: 100svh;
@@ -543,7 +544,19 @@ export default function HomePage() {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          opacity: 0.16;
+          opacity: 0.45;
+          z-index: -1;
+          pointer-events: none;
+        }
+        /* Soft shade behind the text only, so the rest of the photo stays bright. Check text contrast before lowering 0.6. */
+        .hero-copy, .hero-ways { position: relative; }
+        :is(.hero-copy, .hero-ways, .hero-times)::before {
+          content: "";
+          position: absolute;
+          inset: -1.5rem -2rem;
+          z-index: -1;
+          background: rgba(48,34,24,0.6);
+          filter: blur(16px);
           pointer-events: none;
         }
         @media (max-width: 900px) {
