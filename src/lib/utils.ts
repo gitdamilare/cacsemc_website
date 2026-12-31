@@ -67,3 +67,13 @@ export function pluralise(count: number, singular: string, plural?: string): str
  */
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://cacmiraclecenter.org";
+
+export const churchAddress = "8159 S Exchange Ave\nChicago, IL, USA";
+
+const mapsQuery = encodeURIComponent(churchAddress.replace("\n", ", "));
+
+/** Opens the Google Maps app on phones that have it, otherwise the website. */
+export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+
+/** Keyless embed for iframes. */
+export const mapsEmbedUrl = `https://www.google.com/maps?q=${mapsQuery}&z=15&output=embed`;

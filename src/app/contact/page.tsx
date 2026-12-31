@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { ContactForm } from "@/components/ui/Forms";
+import { churchAddress, mapsEmbedUrl, mapsUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -12,8 +13,8 @@ const contactDetails = [
   {
     icon: MapPin,
     label: "Address",
-    value: "8159 S Exchange Ave\nChicago, IL, USA",
-    link: null,
+    value: churchAddress,
+    link: mapsUrl,
   },
   {
     icon: Phone,
@@ -121,8 +122,13 @@ export default function ContactPage() {
                     {d.label}
                   </p>
                   {d.link ? (
-                    <a href={d.link} style={{ fontSize: "var(--text-label)", color: "var(--gold)", textDecoration: "none", lineHeight: 1.55, overflowWrap: "anywhere" }}>
+                    <a
+                      href={d.link}
+                      {...(d.link === mapsUrl && { target: "_blank", rel: "noopener noreferrer" })}
+                      style={{ display: "inline-block", fontSize: "var(--text-label)", color: "var(--gold)", textDecoration: "none", lineHeight: 1.55, overflowWrap: "anywhere", whiteSpace: "pre-line" }}
+                    >
                       {d.value}
+                      {d.link === mapsUrl && <span className="sr-only"> (opens Google Maps in a new tab)</span>}
                     </a>
                   ) : (
                     <p style={{ fontSize: "var(--text-label)", color: "var(--on-deep-muted)", lineHeight: 1.55, whiteSpace: "pre-line" }}>
@@ -136,24 +142,22 @@ export default function ContactPage() {
 
           <div style={{ height: 1, background: "rgba(255,255,255,0.06)", marginBottom: "2rem" }} />
 
-          {/* Map placeholder */}
-          <div
-            style={{
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.08)",
-              borderRadius: 4,
-              height: 180,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexDirection: "column",
-              gap: "0.5rem",
-            }}
-          >
-            <MapPin size={24} color="var(--gold)" opacity={0.5} />
-            <p style={{ fontSize: "var(--text-meta)", color: "var(--on-deep-muted)", letterSpacing: "0.06em", textTransform: "uppercase" }}>
-              Map placeholder
-            </p>
+          {/* The link covers the map, so a click anywhere opens Google Maps instead of panning the embed. */}
+          <div style={{ position: "relative", height: 260, borderRadius: 4, overflow: "hidden", border: "1px solid rgba(255,255,255,0.08)" }}>
+            <iframe
+              src={mapsEmbedUrl}
+              title="Map showing CAC Miracle Centre"
+              loading="lazy"
+              tabIndex={-1}
+              style={{ width: "100%", height: "100%", border: 0, pointerEvents: "none" }}
+            />
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open CAC Miracle Centre in Google Maps (new tab)"
+              style={{ position: "absolute", inset: 0, outlineOffset: -4 }}
+            />
           </div>
 
           <div style={{ marginTop: "2rem" }}>
