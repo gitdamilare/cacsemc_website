@@ -15,6 +15,7 @@ import {
 } from "@/components/ui";
 import { SimpleContactForm } from "@/components/ui/Forms";
 import { blogPosts, serviceTimes, beliefs, coreValues } from "@/lib/data";
+import { churchAddress, mapsUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Christ Apostolic Church — Miracle Centre",
@@ -86,8 +87,8 @@ export default function HomePage() {
           className="hero-times"
         >
           {[
-            { day: "Sunday", name: "Sunday Worship", time: "10:00 AM & 01:30 PM" },
-            { day: "Wednesday", name: "Midweek Bible Study", time: "6:00 PM - 7:30 PM" },
+            { day: "Sunday", name: "Sunday Worship", time: "10:00 AM" },
+            { day: "Wednesday", name: "Midweek Bible Study", time: "7:00 PM" },
             //{ day: "Monday - Friday", name: "Daily Prayer Line (Zoom)", time: "7:00 PM - 8:00 PM" },
           ].map((t, i, arr) => (
             <div
@@ -215,9 +216,9 @@ export default function HomePage() {
               <h2 className="section-heading">
                 Our <em>Pastor</em>
               </h2>
-              <p className="body-text">Dr. Joshua Owoeye is the Spiritual Leader of CAC Miracle Centre and a committed minister of the full gospel of Jesus Christ. With decades of ministry experience, his life&apos;s work has been teaching the whole counsel of God&apos;s Word — with conviction, clarity, and pastoral compassion.</p>
-              <p className="body-text">His passion is the making of true disciples: believers who are not just spiritually enthusiastic, but deeply grounded in Scripture, holy in character, and effective in service to God and neighbour.</p>
-              <p className="body-text">Dr. Owoeye is also a prolific author and teacher whose writings on character, holiness, sin, leadership, and church accountability continue to impact lives across Nigeria and in the diaspora.</p>
+              <p className="body-text">Dr. Joshua Owoeye is the Spiritual Leader of CAC Miracle Centre. Called into full-time ministry in 1958 and ordained in 1971, he served Christ Apostolic Church across Nigeria before being transferred to the United States in 1984 as District Superintendent.</p>
+              <p className="body-text">He took up the work in North America when it had only two assemblies. By God&apos;s faithfulness, and through years of prayer and perseverance, it has grown to over 80. He served as Coordinator of CAC North America from 2009 until he retired from active duty in July 2015.</p>
+              <p className="body-text">A teacher and author with a doctorate in theology, he writes on character, holiness, leadership and church accountability.</p>
               <div className="pastor-links">
                 <Link href="/teachings">
                   <span>Read His Teachings<small>Character, holiness and leadership</small></span>
@@ -248,7 +249,7 @@ export default function HomePage() {
           {/* PLACEHOLDER: illustrations until real ministry photos are available. */}
           <div className="ministry-cards">
             {[
-              { name: "Children & Youth Church", label: "Youth Ministry", image: "/youth-ministry.svg", href: "/visit#children-youth" },
+              { name: "Youth Service", label: "Youth Ministry", image: "/youth-ministry.svg", href: "/visit#children-youth" },
               { name: "Church Choir", label: "Music Ministry", image: "/choir.svg", href: "/visit" },
             ].map((m) => (
               <Link key={m.name} href={m.href} className="ministry-card">
@@ -295,14 +296,21 @@ export default function HomePage() {
               <em style={{ fontStyle: "italic", color: "var(--gold)" }}>Miracle Centre</em>
             </h2>
             {[
-              { label: "Address", value: "8159 S Exchange Ave\nChicago, IL, USA" },
+              { label: "Address", value: churchAddress },
               { label: "Phone", value: "+1 (312) 667-4791" },
               { label: "Email", value: "info@cacmiraclecenter.org" },
-              { label: "Sunday Services", value: "10:00 AM & 01:30 PM" },
+              { label: "Sunday Service", value: "10:00 AM" },
             ].map((d) => (
               <div key={d.label} style={{ marginBottom: "1.5rem" }}>
                 <p style={{ fontSize: "var(--text-meta)", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--on-deep-muted)", marginBottom: "0.35rem" }}>{d.label}</p>
-                <p style={{ fontSize: "1.03rem", color: "var(--on-deep-muted)", lineHeight: 1.6, whiteSpace: "pre-line" }}>{d.value}</p>
+                <p style={{ fontSize: "1.03rem", color: "var(--on-deep-muted)", lineHeight: 1.6, whiteSpace: "pre-line" }}>
+                  {d.label === "Address" ? (
+                    <a href={mapsUrl} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", color: "var(--gold)", textDecoration: "none" }}>
+                      {d.value}
+                      <span className="sr-only"> (opens Google Maps in a new tab)</span>
+                    </a>
+                  ) : d.value}
+                </p>
               </div>
             ))}
           </div>
