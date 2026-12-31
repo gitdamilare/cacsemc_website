@@ -11,6 +11,7 @@ const navLinks = [
   { label: "Home",      href: "/" },
   { label: "About",     href: "/about" },
   // { label: "Services",  href: "/#services" },
+  { label: "Ministries", href: "/ministries" },
   { label: "Teachings", href: "/teachings" },
   { label: "Sermons",   href: "/sermons" },
   { label: "Events",    href: "/events" },
@@ -65,7 +66,7 @@ export default function Navbar() {
             alignItems: "center",
             justifyContent: "space-between",
             height: "var(--nav-h)",
-            gap: "2rem",
+            gap: "1.5rem",
           }}
         >
           {/* Brand with logo */}
@@ -129,11 +130,11 @@ export default function Navbar() {
                   style={{
                     fontSize: "var(--text-label)",
                     fontWeight: 400,
-                    letterSpacing: "0.05em",
+                    letterSpacing: "0.03em",
                     textTransform: "uppercase",
                     color: isActive(link.href) ? "var(--gold)" : "var(--ink-muted)",
                     textDecoration: "none",
-                    padding: "0 0.85rem",
+                    padding: "0 0.5rem",
                     height: "var(--nav-h)",
                     display: "flex",
                     alignItems: "center",
@@ -228,7 +229,7 @@ export default function Navbar() {
       )}
 
       <style>{`
-        @media (max-width: 1120px) {
+        @media (max-width: 1220px) {
           .desktop-nav { display: none !important; }
           .site-navigation { padding-inline: 1rem !important; }
           .site-navigation > div { gap: 0.75rem !important; }

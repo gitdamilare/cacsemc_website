@@ -8,6 +8,7 @@ const footerCols = [
       { label: "About Us", href: "/about" },
       { label: "Services", href: "/#services" },
       { label: "What We Believe", href: "/about#beliefs" },
+      { label: "Ministries", href: "/ministries" },
       { label: "Our Pastor", href: "/pastor" },
       { label: "Plan a Visit", href: "/visit" },
     ],
