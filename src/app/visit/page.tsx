@@ -167,7 +167,7 @@ export default function VisitPage() {
               Our team is trained, caring, and committed to helping children grow in their faith from an early age. Parents can be confident that their children are safe, engaged, and learning about Jesus.
             </p>
             <div style={{ display: "flex", flex: 1, flexDirection: "column", gap: "0.6rem" }}>
-              {["Safe, supervised environment", "Bible-centred teaching", "Youth Service: Sundays at 8:00 AM, before the main service", "Children's class: during the main service"].map((item) => (
+              {["Safe, supervised environment", "Bible-centred teaching", "Youth Service: Sundays at 8:30 AM, before the main service", "Children's class: during the main service"].map((item) => (
                 <div key={item} style={{ display: "flex", alignItems: "center", gap: "0.75rem", fontSize: "var(--text-label)", color: "var(--ink-muted)" }}>
                   <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--gold)", flexShrink: 0 }} />
                   {item}
