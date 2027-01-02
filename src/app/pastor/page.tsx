@@ -99,9 +99,9 @@ export default function PastorPage() {
           >
             <PastorAvatar size={160} border="4px solid var(--gold-pale)" />
             <div>
-              <p style={{ fontFamily: "var(--serif)", fontSize: "1.7rem", fontWeight: 500, color: "var(--ink)", marginBottom: "0.3rem" }}>
+              <h1 style={{ fontFamily: "var(--serif)", fontSize: "1.7rem", fontWeight: 500, color: "var(--ink)", marginBottom: "0.3rem" }}>
                 Dr. Joshua Owoeye
-              </p>
+              </h1>
               <p style={{ fontSize: "var(--text-meta)", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--gold)", fontWeight: 500, marginBottom: "0.25rem" }}>
                 Spiritual Leader
               </p>

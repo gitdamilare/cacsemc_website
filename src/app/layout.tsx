@@ -3,22 +3,18 @@ import "@/styles/globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { openGraphBase, siteUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cacmiraclecentre.org"),
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "./" },
   title: {
-    default: "Christ Apostolic Church — Miracle Centre",
+    default: "Christ Apostolic Church Miracle Centre, Chicago",
     template: "%s | CAC Miracle Centre",
   },
   description:
-    "A Spirit-filled, Word-grounded community committed to worship, discipleship, and the transformation of lives through the gospel of Jesus Christ.",
-  openGraph: {
-    type: "website",
-    locale: "en_NG",
-    url: "https://cacmiraclecentre.org",
-    siteName: "CAC Miracle Centre",
-    images: [{ url: "/logo.jpg", width: 800, height: 800, alt: "CAC Miracle Centre" }],
-  },
+    "A Spirit-filled, Word-grounded church in Chicago, committed to worship, discipleship, and the transformation of lives through the gospel of Jesus Christ.",
+  openGraph: { ...openGraphBase, type: "website" },
   twitter: { card: "summary_large_image" },
   keywords: [
     "Christ Apostolic Church",

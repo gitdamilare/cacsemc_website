@@ -68,6 +68,14 @@ export function pluralise(count: number, singular: string, plural?: string): str
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://cacmiraclecentre.org";
 
+/** Next replaces openGraph whole, so a page that sets its own must spread this in. "./" is the page's own URL. */
+export const openGraphBase = {
+  locale: "en_US",
+  url: "./",
+  siteName: "CAC Miracle Centre",
+  images: [{ url: "/logo.jpg", width: 735, height: 611, alt: "CAC Miracle Centre" }],
+};
+
 export const churchAddress = "8159 S Exchange Ave\nChicago, IL, USA";
 
 const mapsQuery = encodeURIComponent(churchAddress.replace("\n", ", "));

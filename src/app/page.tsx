@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,12 +16,24 @@ import {
 } from "@/components/ui";
 import { SimpleContactForm } from "@/components/ui/Forms";
 import { blogPosts, serviceTimes, beliefs, coreValues, events } from "@/lib/data";
-import { churchAddress, mapsUrl } from "@/lib/utils";
+import { churchAddress, mapsUrl, siteUrl } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Christ Apostolic Church — Miracle Centre",
-  description:
-    "A Spirit-filled, Word-grounded community committed to worship, discipleship, and the transformation of lives through the gospel of Jesus Christ.",
+// Title and description come from layout.tsx.
+const [streetAddress, cityLine] = churchAddress.split("\n");
+const [addressLocality, addressRegion] = cityLine.split(", ");
+
+// Service times are in the description because openingHours needs end times we don't have.
+const churchJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Church",
+  name: "Christ Apostolic Church Miracle Centre",
+  alternateName: "CAC Miracle Centre",
+  url: `${siteUrl}/`,
+  image: `${siteUrl}/logo.jpg`,
+  telephone: "+1-312-667-4791",
+  address: { "@type": "PostalAddress", streetAddress, addressLocality, addressRegion, addressCountry: "US" },
+  hasMap: mapsUrl,
+  description: serviceTimes.map((s) => `${s.name}: ${s.day}, ${s.time}.`).join(" "),
 };
 
 // Same order as the rotating words in HeroPhrases, so each row lights up with its word.
@@ -38,6 +49,10 @@ export default function HomePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(churchJsonLd).replace(/</g, "\\u003c") }}
+      />
       {/* ── HERO ─────────────────────────────────────── */}
       <section className="home-hero">
         <Image
