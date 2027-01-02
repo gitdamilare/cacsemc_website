@@ -5,10 +5,11 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 import type { Event } from "@/types";
+import CardRow from "./CardRow";
 import { useUpcomingEvents } from "./events/useUpcomingEvents";
 
 export default function EventFlyers({ events }: { events: Event[] }) {
-  const upcoming = useUpcomingEvents(events).slice(0, 2);
+  const upcoming = useUpcomingEvents(events);
   if (!upcoming.length) return null;
 
   return (
@@ -23,20 +24,18 @@ export default function EventFlyers({ events }: { events: Event[] }) {
             View All Events <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
-        <div className="ministry-scroller">
-          <div className="ministry-cards flyer-cards">
-            {upcoming.map((e) => (
-              <Link key={e.id} href="/events" className="ministry-card">
-                <Image src={e.flyer!} alt="" width={1080} height={1350} />
-                <div className="ministry-caption">
-                  <h3>{e.title}</h3>
-                  {/* UTC because the date has no time; local time would show the day before in Chicago. */}
-                  <p>{formatDate(e.date, { weekday: "short", month: "short", year: undefined, timeZone: "UTC" })}, {e.time}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
+        <CardRow label="events" className="flyer-cards">
+          {upcoming.map((e) => (
+            <Link key={e.id} href="/events" className="ministry-card">
+              <Image src={e.flyer!} alt="" width={1080} height={1350} />
+              <div className="ministry-caption">
+                <h3>{e.title}</h3>
+                {/* UTC because the date has no time; local time would show the day before in Chicago. */}
+                <p>{formatDate(e.date, { weekday: "short", month: "short", year: undefined, timeZone: "UTC" })}, {e.time}</p>
+              </div>
+            </Link>
+          ))}
+        </CardRow>
       </div>
     </section>
   );

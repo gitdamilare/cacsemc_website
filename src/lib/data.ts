@@ -284,6 +284,7 @@ export const events: Event[] = [
     location: "CAC Miracle Centre",
     description: "A Sunday for families to worship together. The ministers' meeting also takes place on this day.",
     category: "Sunday Service",
+    flyer: "/family-sunday-2027.webp",
   },
   {
     id: "2027-01-23",
@@ -293,6 +294,7 @@ export const events: Event[] = [
     location: "CAC Miracle Centre",
     description: "Our Saturday food pantry.",
     category: "Outreach",
+    flyer: "/food-pantry-2027.webp",
   },
   {
     id: "2027-01-24",
@@ -311,6 +313,7 @@ export const events: Event[] = [
     location: "CAC Miracle Centre",
     description: "The monthly night vigil of the Christ Apostolic Church Men's Association (CACMA).",
     category: "Prayer",
+    flyer: "/cacma-vigil-2027.webp",
   },
   {
     id: "2027-01-31",

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
+import CardRow from "./CardRow";
 
 const ministries = [
   // wide: a group photo that a tall crop would cut people out of
@@ -24,33 +25,11 @@ export default function MinistryCards() {
   }, [paused]);
 
   return (
-    <div className="ministry-scroller">
-      <div className="ministry-cards">
-        {ministries.map((m, card) => {
-          // Each card changes every second tick; neighbours take turns so they never move together.
-          const step = Math.floor((tick + (card % 2)) / 2);
-          const count = m.images.length;
-          return (
-          <Link key={m.name} href={m.href} className={`ministry-card${m.wide ? " ministry-card-wide" : ""}`}>
-            {m.images.map((src, i) => {
-              const place = i === step % count ? "current" : step > 0 && i === (step - 1) % count ? "previous" : "waiting";
-              return (
-                <span key={src} className="ministry-slide" data-place={place}>
-                  <Image src={src} alt="" width={m.wide ? 1200 : 880} height={m.wide ? 960 : 1100} />
-                </span>
-              );
-            })}
-            <div className="ministry-caption">
-              <h3>{m.name}</h3>
-              <p>{m.label}</p>
-            </div>
-          </Link>
-          );
-        })}
-      </div>
-      <div className="ministry-foot">
-        {/* <p>Selected photos: SaintFilmz Photography</p> */}
+    <CardRow
+      label="ministries"
+      controls={
         <div className="ministry-controls">
+          {/* <p>Selected photos: SaintFilmz Photography</p> */}
           <button type="button" className="ministry-pause" onClick={() => setPaused(!paused)} aria-label={paused ? "Play photo slides" : "Pause photo slides"}>
             {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
           </button>
@@ -58,7 +37,29 @@ export default function MinistryCards() {
             View All Ministries <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
-      </div>
-    </div>
+      }
+    >
+      {ministries.map((m, card) => {
+        // Each card changes every second tick; neighbours take turns so they never move together.
+        const step = Math.floor((tick + (card % 2)) / 2);
+        const count = m.images.length;
+        return (
+        <Link key={m.name} href={m.href} className={`ministry-card${m.wide ? " ministry-card-wide" : ""}`}>
+          {m.images.map((src, i) => {
+            const place = i === step % count ? "current" : step > 0 && i === (step - 1) % count ? "previous" : "waiting";
+            return (
+              <span key={src} className="ministry-slide" data-place={place}>
+                <Image src={src} alt="" width={m.wide ? 1200 : 880} height={m.wide ? 960 : 1100} />
+              </span>
+            );
+          })}
+          <div className="ministry-caption">
+            <h3>{m.name}</h3>
+            <p>{m.label}</p>
+          </div>
+        </Link>
+        );
+      })}
+    </CardRow>
   );
 }
