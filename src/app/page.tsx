@@ -396,6 +396,10 @@ export default function HomePage() {
         .ministry-foot :is(button, a) { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; }
         .ministry-pause  { min-width: 44px; border: none; background: none; color: var(--ink-muted); cursor: pointer; }
         .ministry-pause:hover { color: var(--gold); }
+        .ministry-arrows { display: flex; gap: 0.5rem; }
+        .ministry-arrows button { width: 44px; border: 1px solid var(--control-border); border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+        .ministry-arrows button:hover { border-color: var(--gold); color: var(--gold); }
+        .ministry-arrows button[aria-disabled="true"] { opacity: 0.35; cursor: default; }
         @media (prefers-reduced-motion: reduce) { .ministry-foot .ministry-pause { display: none; } }
         @media (prefers-reduced-motion: no-preference) {
           .ministry-cards { scroll-behavior: smooth; }
@@ -405,18 +409,22 @@ export default function HomePage() {
         }
         #events      { padding-block: clamp(4rem, 7vw, 5rem); }
         .flyer-all   { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; }
-        /* Ministry cards, slightly smaller. The overlay is solid behind the caption so the flyer's own text cannot show through it. */
-        .flyer-cards { --card-h: clamp(320px, 31vw, 400px); justify-content: safe center; }
-        .flyer-cards .ministry-caption {
-          padding: 2.4rem 0.9rem 0.8rem;
-          background: linear-gradient(to top, rgb(48,34,24) calc(100% - 2.4rem), rgba(48,34,24,0));
-        }
+        /* Ministry cards, slightly smaller. The caption sits under the flyer, so touch screens show all of it, and the flyers wrap instead of scrolling. */
+        .flyer-cards { --card-h: clamp(320px, 31vw, 400px); flex-wrap: wrap; justify-content: center; }
+        .flyer-cards .ministry-card { height: auto; }
+        .flyer-cards img { display: block; height: auto; }
+        .flyer-cards .ministry-caption { position: static; padding: 0.9rem 0.9rem 0.8rem; background: none; }
         .flyer-cards h3 { font-size: 1.16rem; }
         .flyer-cards p  { font-size: calc(var(--text-meta) * 0.85); }
         .flyer-cards .ministry-caption::before { margin-bottom: 0.55rem; }
-        /* Pointing at a card uncovers the whole flyer. Touch screens have no hover, so they keep the caption. */
-        .flyer-cards .ministry-card:focus-visible .ministry-caption { opacity: 0; }
-        @media (hover: hover) { .flyer-cards .ministry-card:hover .ministry-caption { opacity: 0; } }
+        /* With a mouse the caption covers the flyer until you point at it. The overlay is solid so the flyer's own text cannot show through. */
+        @media (hover: hover) and (pointer: fine) {
+          .flyer-cards .ministry-caption {
+            position: absolute; padding-top: 2.4rem;
+            background: linear-gradient(to top, rgb(48,34,24) calc(100% - 2.4rem), rgba(48,34,24,0));
+          }
+          .flyer-cards .ministry-card:is(:hover, :focus-visible) .ministry-caption { opacity: 0; }
+        }
         @media (prefers-reduced-motion: no-preference) { .flyer-cards .ministry-caption { transition: opacity 0.35s ease; } }
         .teachings-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
         .contact-grid   { display: grid; grid-template-columns: 1fr 1fr; }

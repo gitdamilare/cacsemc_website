@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 
 const ministries = [
   // wide: a group photo that a tall crop would cut people out of
@@ -16,6 +16,23 @@ const ministries = [
 export default function MinistryCards() {
   const [tick, setTick] = useState(0);
   const [paused, setPaused] = useState(false);
+  const row = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+
+  function updateEdge() {
+    const { scrollLeft, clientWidth, scrollWidth } = row.current!;
+    const start = scrollLeft < 8;
+    const end = scrollLeft + clientWidth > scrollWidth - 8;
+    setEdge((e) => (e.start === start && e.end === end ? e : { start, end }));
+  }
+
+  function slide(direction: 1 | -1) {
+    const { children, scrollLeft } = row.current!;
+    // One card at a time, so none is skipped on a narrow screen. 5px is the row's padding.
+    const stops = Array.from(children, (card) => (card as HTMLElement).offsetLeft - 5);
+    const next = direction === 1 ? stops.find((x) => x > scrollLeft + 8) : stops.findLast((x) => x < scrollLeft - 8);
+    if (next !== undefined) row.current!.scrollTo({ left: next });
+  }
 
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -25,7 +42,7 @@ export default function MinistryCards() {
 
   return (
     <div className="ministry-scroller">
-      <div className="ministry-cards">
+      <div className="ministry-cards" ref={row} onScroll={updateEdge}>
         {ministries.map((m, card) => {
           // Each card changes every second tick; neighbours take turns so they never move together.
           const step = Math.floor((tick + (card % 2)) / 2);
@@ -49,6 +66,15 @@ export default function MinistryCards() {
         })}
       </div>
       <div className="ministry-foot">
+        {/* aria-disabled, not disabled, so keyboard focus is not lost at either end. */}
+        <div className="ministry-arrows">
+          <button type="button" onClick={() => slide(-1)} aria-label="Previous ministries" aria-disabled={edge.start}>
+            <ArrowLeft size={18} aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => slide(1)} aria-label="More ministries" aria-disabled={edge.end}>
+            <ArrowRight size={18} aria-hidden="true" />
+          </button>
+        </div>
         {/* <p>Selected photos: SaintFilmz Photography</p> */}
         <div className="ministry-controls">
           <button type="button" className="ministry-pause" onClick={() => setPaused(!paused)} aria-label={paused ? "Play photo slides" : "Pause photo slides"}>
