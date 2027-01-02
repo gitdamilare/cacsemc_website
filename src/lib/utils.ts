@@ -66,7 +66,7 @@ export function pluralise(count: number, singular: string, plural?: string): str
  * Base URL for the site — used in metadata and OG tags.
  */
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://cacmiraclecenter.org";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://cacmiraclecentre.org";
 
 export const churchAddress = "8159 S Exchange Ave\nChicago, IL, USA";
 

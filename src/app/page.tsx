@@ -285,7 +285,7 @@ export default function HomePage() {
             {[
               { label: "Address", value: churchAddress },
               { label: "Phone", value: "+1 (312) 667-4791" },
-              { label: "Email", value: "info@cacmiraclecenter.org" },
+              { label: "Email", value: "info@cacmiraclecentre.org" },
               { label: "Sunday Service", value: "10:00 AM" },
             ].map((d) => (
               <div key={d.label} style={{ marginBottom: "1.5rem" }}>
