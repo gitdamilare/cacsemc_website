@@ -367,7 +367,8 @@ export default function HomePage() {
         /* One height, two widths: tall crops, and a wide card for group photos. The padding keeps focus outlines from being clipped. */
         .ministry-cards  {
           --card-h: clamp(290px, 34vw, 430px);
-          position: relative; display: flex; gap: clamp(0.75rem, 1.5vw, 1.25rem);
+          --card-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+          position: relative; display: flex; gap: var(--card-gap);
           padding: 5px; overflow-x: auto;
           scroll-snap-type: x proximity; scroll-padding: 5px; scrollbar-width: none;
         }
@@ -409,9 +410,9 @@ export default function HomePage() {
         }
         #events      { padding-block: 3rem; }
         .flyer-all   { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; }
-        /* Flyers grow with the screen but always fit on it whole: --flyer-rest is the height everything else takes up, and 0.53 is about two thirds of their 4:5 shape (0.8) to leave some room. */
-        .flyer-cards { --flyer-rest: calc(var(--nav-h) + 6rem + 10px); flex-wrap: wrap; justify-content: center; }
-        .flyer-cards .ministry-card { flex: 1 1 240px; height: auto; max-width: clamp(260px, (100svh - var(--flyer-rest)) * 0.53, var(--flyer-max, 100%)); }
+        /* Two flyers in view, the rest behind the arrows. They always fit on the screen whole: --flyer-rest is the height of the bar and padding, and 0.53 is about two thirds of their 4:5 shape (0.8), which leaves room for the arrows. */
+        .flyer-cards { --flyer-rest: calc(var(--nav-h) + 6rem + 10px); --flyer-max: calc((100% - var(--card-gap)) / 2); justify-content: safe center; }
+        .flyer-cards .ministry-card { width: min(max(260px, (100svh - var(--flyer-rest)) * 0.53), var(--flyer-max)); height: auto; }
         .flyer-cards img { display: block; height: auto; }
         .flyer-cards .ministry-caption { position: static; padding: 0.9rem 0.9rem 0.8rem; background: none; }
         .flyer-cards h3 { font-size: 1.16rem; }
