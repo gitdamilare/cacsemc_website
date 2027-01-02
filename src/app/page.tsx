@@ -407,11 +407,11 @@ export default function HomePage() {
           .ministry-card img { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
           .ministry-card:is(:hover, :focus-visible) img { transform: scale(1.03); }
         }
-        #events      { padding-block: clamp(4rem, 7vw, 5rem); }
+        #events      { padding-block: 3rem; }
         .flyer-all   { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; }
-        /* Ministry cards, slightly smaller. The caption sits under the flyer, so touch screens show all of it, and the flyers wrap instead of scrolling. */
-        .flyer-cards { --card-h: clamp(320px, 31vw, 400px); flex-wrap: wrap; justify-content: center; }
-        .flyer-cards .ministry-card { height: auto; }
+        /* Flyers grow with the screen but always fit on it whole: --flyer-rest is the height everything else takes up, and 0.53 is about two thirds of their 4:5 shape (0.8) to leave some room. */
+        .flyer-cards { --flyer-rest: calc(var(--nav-h) + 6rem + 10px); flex-wrap: wrap; justify-content: center; }
+        .flyer-cards .ministry-card { flex: 1 1 240px; height: auto; max-width: clamp(260px, (100svh - var(--flyer-rest)) * 0.53, var(--flyer-max, 100%)); }
         .flyer-cards img { display: block; height: auto; }
         .flyer-cards .ministry-caption { position: static; padding: 0.9rem 0.9rem 0.8rem; background: none; }
         .flyer-cards h3 { font-size: 1.16rem; }
@@ -601,8 +601,8 @@ export default function HomePage() {
           .hero-time-item { border-right: none !important; border-bottom: 1px solid var(--border); padding: 0 0 1.5rem !important; }
           .ministry-cards { --card-h: 250px; }
           .ministry-caption { padding: 3.5rem 1.1rem 1rem; }
-          .flyer-cards { --card-h: 320px; }
-          .flyer-cards h3 { font-size: 1.05rem; }
+          #events { padding-inline: 1rem; }
+          .flyer-cards { --flyer-max: 80%; }
           .form-row { grid-template-columns: 1fr !important; }
         }
       `}</style>
