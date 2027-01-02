@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Clock, BookOpen, Share2 } from "lucide-react";
 import { blogPosts, getPostBySlug, getRelatedPosts } from "@/lib/data";
+import { openGraphBase } from "@/lib/utils";
 import { NewsletterStrip, PastorAvatar } from "@/components/ui";
 import BlogPostClient from "./BlogPostClient";
 
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: post.title,
     description: post.excerpt,
     openGraph: {
+      ...openGraphBase,
       title: post.title,
       description: post.excerpt,
       type: "article",
