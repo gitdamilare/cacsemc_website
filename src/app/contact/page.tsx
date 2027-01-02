@@ -25,8 +25,8 @@ const contactDetails = [
   {
     icon: Mail,
     label: "Email",
-    value: "info@cacmiraclecenter.org",
-    link: "mailto:info@cacmiraclecenter.org",
+    value: "info@cacmiraclecentre.org",
+    link: "mailto:info@cacmiraclecentre.org",
   },
   {
     icon: Clock,

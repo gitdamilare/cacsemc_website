@@ -5,7 +5,7 @@ import Footer from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cacmiraclecenter.org"),
+  metadataBase: new URL("https://cacmiraclecentre.org"),
   title: {
     default: "Christ Apostolic Church — Miracle Centre",
     template: "%s | CAC Miracle Centre",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_NG",
-    url: "https://cacmiraclecenter.org",
+    url: "https://cacmiraclecentre.org",
     siteName: "CAC Miracle Centre",
     images: [{ url: "/logo.jpg", width: 800, height: 800, alt: "CAC Miracle Centre" }],
   },
