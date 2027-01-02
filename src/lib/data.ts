@@ -284,6 +284,7 @@ export const events: Event[] = [
     location: "CAC Miracle Centre",
     description: "A Sunday for families to worship together. The ministers' meeting also takes place on this day.",
     category: "Sunday Service",
+    flyer: "/family-sunday-2027.webp",
   },
   {
     id: "2027-01-23",
